@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-aether-theme="midnight">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Things I build · Jeremy Quijano</title>
+<meta name="description" content="Apps, tools and design systems, with live demos where possible.">
+<meta property="og:title" content="Things I build · Jeremy Quijano">
+<meta property="og:description" content="Apps, tools and design systems, with live demos where possible.">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/aether.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.aetherTheme=t}catch(e){}</script>
+</head>
+<body>
+
+<!-- ===== Shared header: keep the same on every page ===== -->
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="../index.html" aria-label="mehtastable home">
+      <svg class="mark" viewBox="0 0 320 320" aria-hidden="true"><rect class="frame" x="52" y="52" width="216" height="216" rx="36" fill="none" stroke-width="14"/><rect class="face" x="88" y="114" width="58" height="24" rx="12"/><rect class="face" x="174" y="114" width="58" height="24" rx="12"/><rect class="face" x="88" y="172" width="144" height="24" rx="12"/></svg>
+      mehtastable
+    </a>
+    <nav aria-label="Main">
+      <a href="../data-science/index.html">Data science</a>
+      <a href="../builds/index.html" aria-current="page">Builds</a>
+      <a href="../index.html#about" class="hide-sm">About</a>
+      <a href="../index.html#contact" class="hide-sm">Contact</a>
+      <button class="theme" id="themeBtn" type="button" aria-label="Switch color theme">☾ Midnight</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap page-head">
+    <p class="crumbs"><a href="../index.html">Home</a> / Builds</p>
+    <h1>Things I build</h1>
+    <p class="lede">Apps, tools and design systems, with live demos where possible.</p>
+  </div>
+  <section>
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="Filter projects"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="apps" aria-pressed="false">Apps</button><button type="button" data-filter="tools" aria-pressed="false">Tools</button><button type="button" data-filter="design" aria-pressed="false">Design</button></div>
+      <div class="grid">
+        <!-- Project card: copy this block to add a project -->
+        <a class="card" href="../projects/project-template.html" data-tags="design" style="--accent:var(--aether-primary)">
+          <div class="card-top"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 3h10l5 9-5 9H7l-5-9z"/></svg></div>
+            <div><h3>Project title</h3><div class="kind">Design system</div></div></div>
+          <p>[Two-sentence summary: what it is, how you did it, what came out of it.]</p>
+          <ul class="tags"><li>Tag</li><li>Tag</li></ul>
+          <div class="links"><span class="go" style="color:var(--accent);font-weight:500">Read the case study →</span></div>
+        </a>
+        <!-- Project card: copy this block to add a project -->
+        <a class="card" href="../projects/project-template.html" data-tags="apps" style="--accent:var(--aether-warning)">
+          <div class="card-top"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/></svg></div>
+            <div><h3>Project title</h3><div class="kind">App</div></div></div>
+          <p>[Two-sentence summary: what it is, how you did it, what came out of it.]</p>
+          <ul class="tags"><li>Tag</li><li>Tag</li></ul>
+          <div class="links"><span class="go" style="color:var(--accent);font-weight:500">Read the case study →</span></div>
+        </a>
+        <!-- Project card: copy this block to add a project -->
+        <a class="card" href="../projects/project-template.html" data-tags="tools" style="--accent:var(--aether-info)">
+          <div class="card-top"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/></svg></div>
+            <div><h3>Project title</h3><div class="kind">Tool</div></div></div>
+          <p>[Two-sentence summary: what it is, how you did it, what came out of it.]</p>
+          <ul class="tags"><li>Tag</li><li>Tag</li></ul>
+          <div class="links"><span class="go" style="color:var(--accent);font-weight:500">Read the case study →</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== Shared footer ===== -->
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Jeremy Quijano</span>
+    <span>Styled with the Aether design system · Hosted on GitHub Pages</span>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

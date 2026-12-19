@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-aether-theme="midnight">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeremy Quijano · mehtastable</title>
+<meta name="description" content="Data science, machine learning, and things built by Jeremy Quijano (mehtastable).">
+<meta property="og:title" content="Jeremy Quijano · mehtastable">
+<meta property="og:description" content="Data science, machine learning, and things built by Jeremy Quijano (mehtastable).">
+<link rel="icon" href="assets/favicon.ico">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/aether.css">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.aetherTheme=t}catch(e){}</script>
+</head>
+<body>
+
+<!-- ===== Shared header: keep the same on every page ===== -->
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="mehtastable home">
+      <svg class="mark" viewBox="0 0 320 320" aria-hidden="true"><rect class="frame" x="52" y="52" width="216" height="216" rx="36" fill="none" stroke-width="14"/><rect class="face" x="88" y="114" width="58" height="24" rx="12"/><rect class="face" x="174" y="114" width="58" height="24" rx="12"/><rect class="face" x="88" y="172" width="144" height="24" rx="12"/></svg>
+      mehtastable
+    </a>
+    <nav aria-label="Main">
+      <a href="data-science/index.html">Data science</a>
+      <a href="builds/index.html">Builds</a>
+      <a href="index.html#about" class="hide-sm">About</a>
+      <a href="index.html#contact" class="hide-sm">Contact</a>
+      <button class="theme" id="themeBtn" type="button" aria-label="Switch color theme">☾ Midnight</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <p class="eyebrow">Data science · ML · things I build</p>
+    <h1>Hi, I'm Jeremy. I turn data into answers and ideas into tools.</h1>
+    <p class="lede">[Placeholder intro: one or two sentences on your background and what kind of work you're after.]</p>
+    <div class="cta">
+      <a class="btn primary" href="#explore">Explore my work ↓</a>
+      <a class="btn" href="https://github.com/mehtastable/Resume">Résumé ↗</a>
+      <a class="btn" href="https://github.com/mehtastable">GitHub ↗</a>
+    </div>
+  </div>
+
+  <section id="explore" class="explore">
+    <div class="wrap">
+      <h2>Explore</h2>
+      <p class="sub">Two kinds of work, each with its own page.</p>
+      <div class="grid">
+        <a class="card" href="data-science/index.html" style="--accent:var(--aether-analytics)">
+          <div class="card-top"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/></svg></div><div><h3>Data Science &amp; ML</h3><div class="count">[N] projects</div></div></div>
+          <p>Research and analysis: the problem, the method, the result.</p>
+          <span class="go">View projects →</span>
+        </a>
+        <a class="card" href="builds/index.html" style="--accent:var(--aether-primary)">
+          <div class="card-top"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 3h10l5 9-5 9H7l-5-9z"/></svg></div><div><h3>Things I build</h3><div class="count">[N] projects</div></div></div>
+          <p>Apps, tools and design systems, with live demos where possible.</p>
+          <span class="go">View projects →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="featured">
+    <div class="wrap">
+      <h2>Featured</h2>
+      <p class="sub">One project from each side worth a closer look.</p>
+      <div class="grid">
+        <!-- Project card: copy this block to add a project -->
+        <a class="card" href="projects/project-template.html" data-tags="x" style="--accent:var(--aether-analytics)">
+          <div class="card-top"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/></svg></div>
+            <div><h3>Project title</h3><div class="kind">Data science · year</div></div></div>
+          <p>[Two-sentence summary: what it is, how you did it, what came out of it.]</p>
+          <ul class="tags"><li>Tag</li><li>Tag</li></ul>
+          <div class="links"><span class="go" style="color:var(--accent);font-weight:500">Read the case study →</span></div>
+        </a>
+        <!-- Project card: copy this block to add a project -->
+        <a class="card" href="projects/project-template.html" data-tags="x" style="--accent:var(--aether-creative)">
+          <div class="card-top"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 3h10l5 9-5 9H7l-5-9z"/></svg></div>
+            <div><h3>Project title</h3><div class="kind">Build · year</div></div></div>
+          <p>[Two-sentence summary: what it is, how you did it, what came out of it.]</p>
+          <ul class="tags"><li>Tag</li><li>Tag</li></ul>
+          <div class="links"><span class="go" style="color:var(--accent);font-weight:500">Read the case study →</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <h2>About</h2>
+        <p>[Placeholder: a short paragraph on your path and what you enjoy building.]</p>
+        <p>[Placeholder: what you're looking for next.]</p>
+      </div>
+      <div class="skills">
+        <h4>Data &amp; ML</h4><ul class="tags"><li>Python</li><li>Skill</li><li>Skill</li></ul>
+        <h4>Engineering</h4><ul class="tags"><li>Skill</li><li>Skill</li></ul>
+        <h4>Design</h4><ul class="tags"><li>Skill</li><li>Skill</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <h2>Let's talk</h2>
+        <p class="sub">Questions about a project, or want to work together?</p>
+        <div class="cta">
+          <a class="btn primary" href="mailto:YOUR-EMAIL">Email me</a>
+          <a class="btn" href="https://github.com/mehtastable">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== Shared footer ===== -->
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Jeremy Quijano</span>
+    <span>Styled with the Aether design system · Hosted on GitHub Pages</span>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
