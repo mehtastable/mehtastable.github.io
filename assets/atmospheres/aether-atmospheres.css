@@ -1,4 +1,4 @@
-/* Aether Atmospheres 0.3.0 — optional theme + background extension.
+/* Aether Atmospheres 0.4.0 — optional theme + background extension.
    Load after Aether's original stylesheet when using it alongside Aether. */
 [data-atmosphere-theme="midnight"] {
   color-scheme: dark;
@@ -568,6 +568,21 @@
 .aether-atmosphere[data-atmosphere-background="phase-portrait"]:is([data-atmosphere-theme="solar"],[data-atmosphere-theme="daylight"])::before, .aether-atmosphere[data-atmosphere-background="phase-portrait"][data-atmosphere-artwork="light"]::before { background-image: var(--atmosphere-art-light); }
 .aether-atmosphere[data-atmosphere-background="phase-portrait"][data-atmosphere-artwork="dark"]::before { background-image: var(--atmosphere-art-dark); }
 .aether-atmosphere[data-atmosphere-background="phase-portrait"]:is([data-atmosphere-theme="solar"],[data-atmosphere-theme="daylight"])[data-atmosphere-artwork="dark"], .aether-atmosphere[data-atmosphere-background="phase-portrait"]:not(:is([data-atmosphere-theme="solar"],[data-atmosphere-theme="daylight"]))[data-atmosphere-artwork="light"] { --atmosphere-max-opacity: .33; }
+.aether-atmosphere[data-atmosphere-background="dark-halo"] { --atmosphere-art-dark: url("backgrounds/dark-halo.webp"); --atmosphere-art-light: url("backgrounds/dark-halo-light.webp"); }
+.aether-atmosphere[data-atmosphere-background="dark-halo"]::before { background-image: var(--atmosphere-art-dark); background-size: cover; background-position: right center; }
+.aether-atmosphere[data-atmosphere-background="dark-halo"]:is([data-atmosphere-theme="solar"],[data-atmosphere-theme="daylight"])::before, .aether-atmosphere[data-atmosphere-background="dark-halo"][data-atmosphere-artwork="light"]::before { background-image: var(--atmosphere-art-light); }
+.aether-atmosphere[data-atmosphere-background="dark-halo"][data-atmosphere-artwork="dark"]::before { background-image: var(--atmosphere-art-dark); }
+.aether-atmosphere[data-atmosphere-background="dark-halo"]:is([data-atmosphere-theme="solar"],[data-atmosphere-theme="daylight"])[data-atmosphere-artwork="dark"], .aether-atmosphere[data-atmosphere-background="dark-halo"]:not(:is([data-atmosphere-theme="solar"],[data-atmosphere-theme="daylight"]))[data-atmosphere-artwork="light"] { --atmosphere-max-opacity: .33; }
+.aether-atmosphere[data-atmosphere-background="gravitational-lensing"] { --atmosphere-art-dark: url("backgrounds/gravitational-lensing.webp"); --atmosphere-art-light: url("backgrounds/gravitational-lensing-light.webp"); }
+.aether-atmosphere[data-atmosphere-background="gravitational-lensing"]::before { background-image: var(--atmosphere-art-dark); background-size: cover; background-position: right center; }
+.aether-atmosphere[data-atmosphere-background="gravitational-lensing"]:is([data-atmosphere-theme="solar"],[data-atmosphere-theme="daylight"])::before, .aether-atmosphere[data-atmosphere-background="gravitational-lensing"][data-atmosphere-artwork="light"]::before { background-image: var(--atmosphere-art-light); }
+.aether-atmosphere[data-atmosphere-background="gravitational-lensing"][data-atmosphere-artwork="dark"]::before { background-image: var(--atmosphere-art-dark); }
+.aether-atmosphere[data-atmosphere-background="gravitational-lensing"]:is([data-atmosphere-theme="solar"],[data-atmosphere-theme="daylight"])[data-atmosphere-artwork="dark"], .aether-atmosphere[data-atmosphere-background="gravitational-lensing"]:not(:is([data-atmosphere-theme="solar"],[data-atmosphere-theme="daylight"]))[data-atmosphere-artwork="light"] { --atmosphere-max-opacity: .33; }
+.aether-atmosphere[data-atmosphere-background="matter-density"] { --atmosphere-art-dark: url("backgrounds/matter-density.webp"); --atmosphere-art-light: url("backgrounds/matter-density-light.webp"); }
+.aether-atmosphere[data-atmosphere-background="matter-density"]::before { background-image: var(--atmosphere-art-dark); background-size: cover; background-position: right center; }
+.aether-atmosphere[data-atmosphere-background="matter-density"]:is([data-atmosphere-theme="solar"],[data-atmosphere-theme="daylight"])::before, .aether-atmosphere[data-atmosphere-background="matter-density"][data-atmosphere-artwork="light"]::before { background-image: var(--atmosphere-art-light); }
+.aether-atmosphere[data-atmosphere-background="matter-density"][data-atmosphere-artwork="dark"]::before { background-image: var(--atmosphere-art-dark); }
+.aether-atmosphere[data-atmosphere-background="matter-density"]:is([data-atmosphere-theme="solar"],[data-atmosphere-theme="daylight"])[data-atmosphere-artwork="dark"], .aether-atmosphere[data-atmosphere-background="matter-density"]:not(:is([data-atmosphere-theme="solar"],[data-atmosphere-theme="daylight"]))[data-atmosphere-artwork="light"] { --atmosphere-max-opacity: .33; }
 @supports not (color: color-mix(in srgb, #000, #fff)) {
  .aether-atmosphere { --atmosphere-faint: rgba(113,131,163,.16); --atmosphere-medium: rgba(113,131,163,.28); }
   .aether-atmosphere[data-atmosphere-background="deep-space"]::before { background-image: radial-gradient(circle at 0.71% 87.94%, rgba(113,131,163,0.48) 0.49px, transparent 1.09px),

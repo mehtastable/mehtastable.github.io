@@ -1,53 +1,13 @@
 // Shared site script: appearance (Aether Atmospheres) + filters.
-// Themes and backgrounds come from assets/atmospheres/aether-atmospheres.css.
-// To add one from a future kit version, add it to the lists below.
 
-const THEMES = [
-  // id, label, recommended background (from the Atmospheres README)
-  { id: "midnight",      label: "Midnight",      bg: "deep-space" },   // default
-  { id: "nebula",        label: "Nebula",        bg: "cosmic-web" },
-  { id: "event-horizon", label: "Event Horizon", bg: "event-horizon" },
-  { id: "quantum",       label: "Quantum",       bg: "quantum-field" },
-  { id: "celestial",     label: "Celestial",     bg: "orbits" },
-  { id: "velocity",      label: "Velocity",      bg: "race-dynamics" },
-  { id: "solar",         label: "Solar (light)",    bg: "scientific-grid" },
-  { id: "daylight",      label: "Daylight (light)", bg: "scientific-grid" },
-  { id: "obsidian",      label: "Obsidian",      bg: "solid" },
-];
-
-const BACKGROUNDS = [
-  { id: "recommended", label: "Match theme" },
-  { group: "Patterns" },
-  { id: "solid", label: "Solid" },
-  { id: "deep-space", label: "Deep Space" },
-  { id: "orbits", label: "Orbital Mechanics" },
-  { id: "quantum-field", label: "Quantum Field" },
-  { id: "event-horizon", label: "Event Horizon" },
-  { id: "scientific-grid", label: "Scientific Grid" },
-  { id: "telemetry-grid", label: "Telemetry Grid" },
-  { group: "Artwork" },
-  { id: "cosmic-web", label: "Cosmic Web" },
-  { id: "spacetime", label: "Spacetime" },
-  { id: "galactic-spiral", label: "Galactic Spiral" },
-  { id: "stellar-cartography", label: "Stellar Scatter" },
-  { id: "spectral-analysis", label: "Spectral Analysis" },
-  { id: "latent-space", label: "Latent Space" },
-  { id: "neural-topology", label: "Neural Topology" },
-  { id: "tensor-field", label: "Tensor Field" },
-  { id: "phase-space", label: "Phase Space · Lorenz" },
-  { id: "phase-portrait", label: "Phase Portrait · Pendulum" },
-  { id: "race-dynamics", label: "Race Dynamics" },
-  { id: "aerodynamic-flow", label: "Aerodynamic Flow" },
-];
-
-// "Full" is left out on purpose: the kit reserves it for wallpaper, not reading.
-const INTENSITIES = [
-  { id: "subtle", label: "Subtle" },
-  { id: "balanced", label: "Balanced" },   // default
-  { id: "immersive", label: "Immersive" },
-];
-
-const DEFAULTS = { theme: "midnight", background: "recommended", intensity: "balanced" };
+// Themes, backgrounds and intensities come from assets/atmospheres/catalog.js,
+// which tools/sync_aether.py generates from the Aether kit. Don't edit lists here:
+// update the kit, then run  python3 tools/sync_aether.py
+const CAT = window.AETHER_CATALOG || {};
+const THEMES = CAT.themes || [{ id: "midnight", label: "Midnight", bg: "deep-space" }];
+const BACKGROUNDS = CAT.backgrounds || [{ id: "recommended", label: "Match theme" }];
+const INTENSITIES = CAT.intensities || [{ id: "balanced", label: "Balanced" }];
+const DEFAULTS = CAT.defaults || { theme: "midnight", background: "recommended", intensity: "balanced" };
 
 (function () {
   const root = document.documentElement;
@@ -56,6 +16,8 @@ const DEFAULTS = { theme: "midnight", background: "recommended", intensity: "bal
   let state = { ...DEFAULTS };
   try { state = { ...DEFAULTS, ...JSON.parse(localStorage.getItem("appearance") || "{}") }; } catch (e) {}
   if (!THEMES.some((t) => t.id === state.theme)) state.theme = DEFAULTS.theme;
+  if (!BACKGROUNDS.some((b) => b.id === state.background)) state.background = DEFAULTS.background;
+  if (!INTENSITIES.some((i) => i.id === state.intensity)) state.intensity = DEFAULTS.intensity;
 
   function apply() {
     const theme = THEMES.find((t) => t.id === state.theme) || THEMES[0];
