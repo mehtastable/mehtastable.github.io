@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" class="aether-atmosphere" data-aether-theme="midnight" data-atmosphere-theme="midnight" data-atmosphere-background="deep-space" data-atmosphere-artwork="auto" data-atmosphere-intensity="balanced">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap · Jeremy Quijano</title>
+<meta name="description" content="What I'm building now, what's next, and what's done.">
+<meta property="og:title" content="Roadmap · Jeremy Quijano">
+<meta property="og:description" content="What I'm building now, what's next, and what's done.">
+<link rel="icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/aether.css">
+<link rel="stylesheet" href="/assets/atmospheres/aether-atmospheres.css?v=1.5.0-0.4.0-400fea4">
+<link rel="stylesheet" href="/assets/site.css?v=1.5.0-0.4.0-400fea4">
+<!-- Appearance: catalog (generated), your settings, then apply before the page draws -->
+<script src="/assets/atmospheres/catalog.js?v=1.5.0-0.4.0-400fea4"></script>
+<script src="/assets/site-config.js?v=1.5.0-0.4.0-400fea4"></script>
+<script src="/assets/appearance-head.js?v=1.5.0-0.4.0-400fea4"></script>
+</head>
+<body>
+
+<!-- ===== Shared header: keep the same on every page ===== -->
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="mehtastable home">
+      <svg class="mark" viewBox="0 0 320 320" aria-hidden="true"><rect class="frame" x="52" y="52" width="216" height="216" rx="36" fill="none" stroke-width="14"/><rect class="face" x="88" y="114" width="58" height="24" rx="12"/><rect class="face" x="174" y="114" width="58" height="24" rx="12"/><rect class="face" x="88" y="172" width="144" height="24" rx="12"/></svg>
+      mehtastable
+    </a>
+    <nav aria-label="Main">
+      <a href="/research/">Research</a>
+      <a href="/projects/" aria-current="page">Projects</a>
+      <a href="/resume/">Résumé</a>
+      <a href="/#about" class="hide-sm">About</a>
+      <a href="/#contact" class="hide-sm">Contact</a>
+      <div class="appearance">
+        <button class="theme" id="appearanceBtn" type="button" aria-expanded="false" aria-controls="appearancePanel">◐ Appearance</button>
+        <div class="appearance-panel" id="appearancePanel" hidden>
+          <label>Theme<select id="themeSelect"></select></label>
+          <label>Background<select id="bgSelect"></select></label>
+          <label>Intensity<select id="intensitySelect"></select></label>
+          <button type="button" class="reset" id="appearanceReset">Reset to default</button>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap page-head">
+    <p class="crumbs"><a href="/">Home</a> / <a href="/projects/">Projects</a> / Roadmap</p>
+    <h1>Roadmap</h1>
+    <p class="lede">What I'm building now, what's next, and what's done.</p>
+    <nav class="tabs" aria-label="Projects pages"><a href="/projects/">Overview</a><a href="/projects/personal/">Personal projects</a><a href="/projects/coursework/">Coursework</a><a href="/projects/fsae/">Formula SAE</a><a href="/projects/roadmap/" aria-current="page">Roadmap</a></nav>
+  </div>
+  <section>
+<div class="wrap">
+<style>
+  .roadmap-group{margin:0 0 40px}
+  .roadmap-group h2{display:flex;align-items:baseline;gap:10px}
+  .roadmap-group h2 .count{font-size:14px;color:var(--aether-muted);font-weight:400}
+  .roadmap .card{display:flex;flex-direction:column}
+  .roadmap .status{font-size:12px;color:var(--accent);border-color:var(--accent);font-weight:600}
+  .roadmap .progress{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:12px;font-size:12px;color:var(--aether-muted)}
+  .roadmap .progress .track{flex:1;height:6px;border-radius:3px;background:var(--aether-surface);border:1px solid var(--aether-border);overflow:hidden}
+  .roadmap .progress .fill{height:100%;background:var(--accent)}
+  .roadmap-meta{color:var(--aether-muted);font-size:13px}
+</style>
+<!-- Filled from /assets/data/roadmap.json, which meh.Board publishes. Edit projects in meh.Board, not here. -->
+<div class="roadmap" id="roadmap"><p class="roadmap-meta">Loading the roadmap…</p></div>
+<noscript><p class="roadmap-meta">The roadmap needs JavaScript.</p></noscript>
+</div>
+</section>
+<script>
+(function () {
+  var GROUPS = [
+    { id: "active", label: "In progress", accent: "var(--aether-primary)" },
+    { id: "next", label: "Next up", accent: "var(--aether-info)" },
+    { id: "idea", label: "Later", accent: "var(--aether-creative)" },
+    { id: "done", label: "Done", accent: "var(--aether-success)" }
+  ];
+  var root = document.getElementById("roadmap");
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function safeLink(href) {
+    return typeof href === "string" && (/^https?:\/\//i.test(href) || /^\/(?!\/)/.test(href)) ? href : "";
+  }
+  function card(p, g) {
+    var href = safeLink(p.link);
+    var c = el(href ? "a" : "div", "card");
+    if (href) c.href = href;
+    c.style.setProperty("--accent", g.accent);
+    var top = el("div", "card-top");
+    var head = el("div");
+    head.appendChild(el("h3", null, p.title));
+    head.appendChild(el("div", "status", g.label));
+    top.appendChild(head);
+    c.appendChild(top);
+    if (p.summary) c.appendChild(el("p", null, p.summary));
+    if (p.area) {
+      var tags = el("ul", "tags");
+      tags.appendChild(el("li", null, p.area));
+      c.appendChild(tags);
+    }
+    if (typeof p.progress === "number" && g.id !== "done") {
+      var pr = el("div", "progress");
+      var tr = el("div", "track");
+      var f = el("div", "fill");
+      f.style.width = Math.max(0, Math.min(100, p.progress)) + "%";
+      tr.appendChild(f);
+      pr.appendChild(tr);
+      pr.appendChild(el("span", null, p.tasks_total ? p.tasks_done + " of " + p.tasks_total + " steps" : p.progress + "%"));
+      pr.setAttribute("aria-label", p.progress + "% complete");
+      c.appendChild(pr);
+    }
+    if (href) c.appendChild(el("span", "go", "Read more →"));
+    return c;
+  }
+  fetch("/assets/data/roadmap.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (data) {
+      var items = (data && data.projects) || [];
+      root.textContent = "";
+      if (!items.length) { root.appendChild(el("p", "roadmap-meta", "Nothing on the roadmap yet.")); return; }
+      GROUPS.forEach(function (g) {
+        var list = items.filter(function (p) { return p.status === g.id; });
+        if (!list.length) return;
+        var sec = el("div", "roadmap-group");
+        var h = el("h2", null, g.label);
+        h.appendChild(el("span", "count", String(list.length)));
+        sec.appendChild(h);
+        var grid = el("div", "grid");
+        list.forEach(function (p) { grid.appendChild(card(p, g)); });
+        sec.appendChild(grid);
+        root.appendChild(sec);
+      });
+      if (data.generated) {
+        var d = new Date(data.generated);
+        if (!isNaN(d)) root.appendChild(el("p", "roadmap-meta", "Updated " + d.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" })));
+      }
+    })
+    .catch(function () {
+      root.textContent = "";
+      root.appendChild(el("p", "roadmap-meta", "The roadmap couldn't be loaded right now."));
+    });
+})();
+</script>
+</main>
+
+<!-- ===== Shared footer ===== -->
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Jeremy Quijano</span>
+    <span>Styled with the Aether design system · Hosted on GitHub Pages</span>
+  </div>
+</footer>
+<script src="/assets/site.js?v=1.5.0-0.4.0-400fea4"></script>
+</body>
+</html>
