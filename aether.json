@@ -1,0 +1,9 @@
+{
+  "name": "mehtastable.github.io",
+  "follows": 1,
+  "run": [
+    "{python}",
+    "tools/sync_aether.py",
+    "{kit}"
+  ]
+}
