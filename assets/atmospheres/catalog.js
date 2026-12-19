@@ -68,94 +68,116 @@ window.AETHER_CATALOG = {
     },
     {
       "id": "solid",
-      "label": "Solid"
+      "label": "Solid",
+      "kind": "css"
     },
     {
       "id": "deep-space",
-      "label": "Deep Space"
+      "label": "Deep Space",
+      "kind": "css"
     },
     {
       "id": "orbits",
-      "label": "Orbital Mechanics"
+      "label": "Orbital Mechanics",
+      "kind": "css"
     },
     {
       "id": "quantum-field",
-      "label": "Quantum Field"
+      "label": "Quantum Field",
+      "kind": "css"
     },
     {
       "id": "event-horizon",
-      "label": "Event Horizon"
+      "label": "Event Horizon",
+      "kind": "css"
     },
     {
       "id": "scientific-grid",
-      "label": "Scientific Grid"
+      "label": "Scientific Grid",
+      "kind": "css"
     },
     {
       "id": "telemetry-grid",
-      "label": "Telemetry Grid"
+      "label": "Telemetry Grid",
+      "kind": "css"
     },
     {
       "group": "Artwork"
     },
     {
       "id": "cosmic-web",
-      "label": "Cosmic Web"
+      "label": "Cosmic Web",
+      "kind": "image"
     },
     {
       "id": "spacetime",
-      "label": "Spacetime"
+      "label": "Spacetime",
+      "kind": "image"
     },
     {
       "id": "race-dynamics",
-      "label": "Race Dynamics"
+      "label": "Race Dynamics",
+      "kind": "image"
     },
     {
       "id": "galactic-spiral",
-      "label": "Galactic Spiral"
+      "label": "Galactic Spiral",
+      "kind": "image"
     },
     {
       "id": "stellar-cartography",
-      "label": "Stellar Scatter"
+      "label": "Stellar Scatter",
+      "kind": "image"
     },
     {
       "id": "aerodynamic-flow",
-      "label": "Aerodynamic Flow"
+      "label": "Aerodynamic Flow",
+      "kind": "image"
     },
     {
       "id": "latent-space",
-      "label": "Latent Space"
+      "label": "Latent Space",
+      "kind": "image"
     },
     {
       "id": "neural-topology",
-      "label": "Neural Topology"
+      "label": "Neural Topology",
+      "kind": "image"
     },
     {
       "id": "spectral-analysis",
-      "label": "Spectral Analysis"
+      "label": "Spectral Analysis",
+      "kind": "image"
     },
     {
       "id": "tensor-field",
-      "label": "Tensor Field"
+      "label": "Tensor Field",
+      "kind": "image"
     },
     {
       "id": "phase-space",
-      "label": "Phase Space · Lorenz"
+      "label": "Phase Space · Lorenz",
+      "kind": "image"
     },
     {
       "id": "phase-portrait",
-      "label": "Phase Portrait · Pendulum"
+      "label": "Phase Portrait · Pendulum",
+      "kind": "image"
     },
     {
       "id": "dark-halo",
-      "label": "Dark Halo"
+      "label": "Dark Halo",
+      "kind": "image"
     },
     {
       "id": "gravitational-lensing",
-      "label": "Gravitational Lensing"
+      "label": "Gravitational Lensing",
+      "kind": "image"
     },
     {
       "id": "matter-density",
-      "label": "Matter Density"
+      "label": "Matter Density",
+      "kind": "image"
     }
   ],
   "intensities": [

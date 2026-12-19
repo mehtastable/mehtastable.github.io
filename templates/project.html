@@ -2,36 +2,40 @@
 <html lang="en" class="aether-atmosphere" data-aether-theme="midnight" data-atmosphere-theme="midnight" data-atmosphere-background="deep-space" data-atmosphere-artwork="auto" data-atmosphere-intensity="balanced">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project title · Jeremy Quijano</title>
 <meta name="description" content="One-line summary of the project.">
 <meta property="og:title" content="Project title · Jeremy Quijano">
 <meta property="og:description" content="One-line summary of the project.">
-<link rel="icon" href="../assets/favicon.ico">
-<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/aether.css">
-<link rel="stylesheet" href="../assets/atmospheres/aether-atmospheres.css?v=1.5.0-0.4.0">
-<link rel="stylesheet" href="../assets/site.css?v=1.5.0-0.4.0">
-<script>/* Apply saved appearance before paint */try{const s=JSON.parse(localStorage.getItem("appearance")||"{}"),d=document.documentElement.dataset;if(s.theme){d.aetherTheme=s.theme;d.atmosphereTheme=s.theme}if(s.background&&s.background!=="recommended")d.atmosphereBackground=s.background;if(s.intensity)d.atmosphereIntensity=s.intensity}catch(e){}</script>
+<link rel="stylesheet" href="/assets/aether.css">
+<link rel="stylesheet" href="/assets/atmospheres/aether-atmospheres.css?v=1.5.0-0.4.0-400fea4">
+<link rel="stylesheet" href="/assets/site.css?v=1.5.0-0.4.0-400fea4">
+<!-- Appearance: catalog (generated), your settings, then apply before the page draws -->
+<script src="/assets/atmospheres/catalog.js?v=1.5.0-0.4.0-400fea4"></script>
+<script src="/assets/site-config.js?v=1.5.0-0.4.0-400fea4"></script>
+<script src="/assets/appearance-head.js?v=1.5.0-0.4.0-400fea4"></script>
 </head>
 <body>
 
 <!-- ===== Shared header: keep the same on every page ===== -->
 <header>
   <div class="wrap bar">
-    <a class="brand" href="../index.html" aria-label="mehtastable home">
+    <a class="brand" href="/" aria-label="mehtastable home">
       <svg class="mark" viewBox="0 0 320 320" aria-hidden="true"><rect class="frame" x="52" y="52" width="216" height="216" rx="36" fill="none" stroke-width="14"/><rect class="face" x="88" y="114" width="58" height="24" rx="12"/><rect class="face" x="174" y="114" width="58" height="24" rx="12"/><rect class="face" x="88" y="172" width="144" height="24" rx="12"/></svg>
       mehtastable
     </a>
     <nav aria-label="Main">
-      <a href="../data-science/index.html">Data science</a>
-      <a href="../builds/index.html">Builds</a>
-      <a href="../resume/index.html">Résumé</a>
-      <a href="../index.html#about" class="hide-sm">About</a>
-      <a href="../index.html#contact" class="hide-sm">Contact</a>
+      <a href="/research/">Research</a>
+      <a href="/projects/" aria-current="page">Projects</a>
+      <a href="/resume/">Résumé</a>
+      <a href="/#about" class="hide-sm">About</a>
+      <a href="/#contact" class="hide-sm">Contact</a>
       <div class="appearance">
         <button class="theme" id="appearanceBtn" type="button" aria-expanded="false" aria-controls="appearancePanel">◐ Appearance</button>
         <div class="appearance-panel" id="appearancePanel" hidden>
@@ -46,11 +50,12 @@
 </header>
 
 <!-- PROJECT PAGE TEMPLATE
-     To add a project: copy this file, rename it (e.g. quasar-spectra.html),
-     fill in the sections, and point a card at it. -->
+     To add a project: copy this file into the right folder, e.g. projects/fsae/telemetry-pipeline.html,
+     fill in the sections, fix the breadcrumb and "All ..." link, then add a card on that folder's index.html.
+     Delete the robots "noindex" line in <head> on your copy. -->
 <main>
   <div class="wrap page-head">
-    <p class="crumbs"><a href="../index.html">Home</a> / <a href="../data-science/index.html">Data science</a> / Project title</p>
+    <p class="crumbs"><a href="/">Home</a> / <a href="/projects/">Projects</a> / <a href="/projects/">[Section]</a> / Project title</p>
     <article class="case">
       <p class="eyebrow">Category · year</p>
       <h1>Project title</h1>
@@ -67,26 +72,23 @@
         <div><small>Outcome</small>[Headline result]</div>
       </div>
 
-      <div class="figure">[Hero image or key chart: put files in assets/img/]</div>
+      <div class="figure">[Hero image or key chart: put images in /assets/img/]</div>
 
       <h2>The problem</h2>
-      <p>[What question were you answering, and why did it matter?]</p>
-
-      <h2>Data</h2>
-      <p>[Source, size, and anything messy you had to deal with.]</p>
+      <p>[What were you solving, and why did it matter?]</p>
 
       <h2>Approach</h2>
-      <p>[Methods or architecture, and the key decisions and trade-offs.]</p>
+      <p>[Methods or design, and the key decisions and trade-offs.]</p>
 
       <h2>Results</h2>
       <p class="result">[The headline number or finding, stated plainly.]</p>
-      <p>[Supporting detail, with a chart if you have one.]</p>
+      <p>[Supporting detail, with a chart or photo if you have one.]</p>
 
       <h2>What I learned</h2>
       <p>[One or two honest takeaways, or what you'd do differently.]</p>
 
       <nav class="pager" aria-label="More projects">
-        <a href="../data-science/index.html">← All data science projects</a>
+        <a href="/projects/">← All projects</a>
         <a href="#">Next project →</a>
       </nav>
     </article>
@@ -100,7 +102,6 @@
     <span>Styled with the Aether design system · Hosted on GitHub Pages</span>
   </div>
 </footer>
-<script src="../assets/atmospheres/catalog.js?v=1.5.0-0.4.0"></script>
-<script src="../assets/site.js?v=1.5.0-0.4.0"></script>
+<script src="/assets/site.js?v=1.5.0-0.4.0-400fea4"></script>
 </body>
 </html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" class="aether-atmosphere" data-aether-theme="midnight" data-atmosphere-theme="midnight" data-atmosphere-background="deep-space" data-atmosphere-artwork="auto" data-atmosphere-intensity="balanced">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Other research · Jeremy Quijano</title>
+<meta name="description" content="Research projects, collaborations and papers beyond the theses.">
+<meta property="og:title" content="Other research · Jeremy Quijano">
+<meta property="og:description" content="Research projects, collaborations and papers beyond the theses.">
+<link rel="icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/aether.css">
+<link rel="stylesheet" href="/assets/atmospheres/aether-atmospheres.css?v=1.5.0-0.4.0-400fea4">
+<link rel="stylesheet" href="/assets/site.css?v=1.5.0-0.4.0-400fea4">
+<!-- Appearance: catalog (generated), your settings, then apply before the page draws -->
+<script src="/assets/atmospheres/catalog.js?v=1.5.0-0.4.0-400fea4"></script>
+<script src="/assets/site-config.js?v=1.5.0-0.4.0-400fea4"></script>
+<script src="/assets/appearance-head.js?v=1.5.0-0.4.0-400fea4"></script>
+</head>
+<body>
+
+<!-- ===== Shared header: keep the same on every page ===== -->
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="mehtastable home">
+      <svg class="mark" viewBox="0 0 320 320" aria-hidden="true"><rect class="frame" x="52" y="52" width="216" height="216" rx="36" fill="none" stroke-width="14"/><rect class="face" x="88" y="114" width="58" height="24" rx="12"/><rect class="face" x="174" y="114" width="58" height="24" rx="12"/><rect class="face" x="88" y="172" width="144" height="24" rx="12"/></svg>
+      mehtastable
+    </a>
+    <nav aria-label="Main">
+      <a href="/research/" aria-current="page">Research</a>
+      <a href="/projects/">Projects</a>
+      <a href="/resume/">Résumé</a>
+      <a href="/#about" class="hide-sm">About</a>
+      <a href="/#contact" class="hide-sm">Contact</a>
+      <div class="appearance">
+        <button class="theme" id="appearanceBtn" type="button" aria-expanded="false" aria-controls="appearancePanel">◐ Appearance</button>
+        <div class="appearance-panel" id="appearancePanel" hidden>
+          <label>Theme<select id="themeSelect"></select></label>
+          <label>Background<select id="bgSelect"></select></label>
+          <label>Intensity<select id="intensitySelect"></select></label>
+          <button type="button" class="reset" id="appearanceReset">Reset to default</button>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap page-head">
+    <p class="crumbs"><a href="/">Home</a> / <a href="/research/">Research</a> / Other research</p>
+    <h1>Other research</h1>
+    <p class="lede">Research projects, collaborations and papers beyond the theses.</p>
+    <nav class="tabs" aria-label="Research pages"><a href="/research/">Overview</a><a href="/research/senior-thesis/">Senior thesis</a><a href="/research/masters-thesis/">Master's thesis</a><a href="/research/phd-dissertation/">PhD dissertation</a><a href="/research/other/" aria-current="page">Other research</a></nav>
+  </div>
+  <section>
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="Filter"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="ml" aria-pressed="false">Machine learning</button><button type="button" data-filter="astro" aria-pressed="false">Astrophysics</button><button type="button" data-filter="analysis" aria-pressed="false">Analysis</button></div>
+      <div class="grid">
+        <!-- Card: copy this block to add an entry. Point href at its page. -->
+        <a class="card" href="/templates/project.html" data-tags="astro ml" style="--accent:var(--aether-creative)">
+          <div class="card-top"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg></div>
+            <div><h3>Project title</h3><div class="kind">Research · year</div></div></div>
+          <p>[Two-sentence summary: what it is, how you did it, what came out of it.]</p>
+          <ul class="tags"><li>Tag</li><li>Tag</li></ul>
+          <span class="go">Read more →</span>
+        </a>
+        <!-- Card: copy this block to add an entry. Point href at its page. -->
+        <a class="card" href="/templates/project.html" data-tags="analysis" style="--accent:var(--aether-info)">
+          <div class="card-top"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg></div>
+            <div><h3>Project title</h3><div class="kind">Collaboration · year</div></div></div>
+          <p>[Two-sentence summary: what it is, how you did it, what came out of it.]</p>
+          <ul class="tags"><li>Tag</li><li>Tag</li></ul>
+          <span class="go">Read more →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== Shared footer ===== -->
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Jeremy Quijano</span>
+    <span>Styled with the Aether design system · Hosted on GitHub Pages</span>
+  </div>
+</footer>
+<script src="/assets/site.js?v=1.5.0-0.4.0-400fea4"></script>
+</body>
+</html>

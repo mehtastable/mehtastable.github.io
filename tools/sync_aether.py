@@ -13,10 +13,12 @@ What it does:
   3. Removes WebP files the kit no longer ships
   4. Writes assets/atmospheres/catalog.js from aether-atmospheres.json, which is
      what fills the Appearance menu (themes, backgrounds, intensities, defaults)
-  5. Updates the ?v=... cache-busting tag in every page so browsers fetch the new files
+  5. Updates the ?v=... cache-busting tag in every page so browsers fetch the new files.
+     Also run it after editing assets/site.css, site.js or site-config.js by hand.
 
 Standard library only. Review the changes in GitHub Desktop, then commit and push.
 """
+import hashlib
 import json
 import pathlib
 import re
@@ -72,7 +74,8 @@ for tid, t in cat["themes"].items():
 
 patterns, artwork = [], []
 for bid, b in cat["backgrounds"].items():
-    (artwork if b.get("kind") == "image" else patterns).append({"id": bid, "label": b.get("label", bid)})
+    kind = "image" if b.get("kind") == "image" else "css"
+    (artwork if kind == "image" else patterns).append({"id": bid, "label": b.get("label", bid), "kind": kind})
 backgrounds = [{"id": "recommended", "label": "Match theme"}, {"group": "Patterns"}, *patterns,
                {"group": "Artwork"}, *artwork]
 
@@ -98,7 +101,12 @@ catalog = {
 )
 
 # 5. Cache-busting tag in every page
-tag = f"{kit_version}-{cat.get('version')}"
+# The tag includes a short fingerprint of the site's own CSS/JS, so editing site.js or
+# site-config.js (and re-running this script) also forces browsers to refetch.
+h = hashlib.sha1()
+for f in sorted(assets.glob("*.css")) + sorted(assets.glob("*.js")) + [dst / "catalog.js", dst / "aether-atmospheres.css"]:
+    h.update(f.read_bytes())
+tag = f"{kit_version}-{cat.get('version')}-{h.hexdigest()[:7]}"
 pages = [p for p in ROOT.rglob("*.html") if ".git" not in p.parts]
 for page in pages:
     html = page.read_text(encoding="utf-8")

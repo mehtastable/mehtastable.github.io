@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" class="aether-atmosphere" data-aether-theme="midnight" data-atmosphere-theme="midnight" data-atmosphere-background="deep-space" data-atmosphere-artwork="auto" data-atmosphere-intensity="balanced">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Thesis title] · Jeremy Quijano</title>
+<meta name="description" content="Research write-up.">
+<meta property="og:title" content="[Thesis title] · Jeremy Quijano">
+<meta property="og:description" content="Research write-up.">
+<link rel="icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/aether.css">
+<link rel="stylesheet" href="/assets/atmospheres/aether-atmospheres.css?v=1.5.0-0.4.0-400fea4">
+<link rel="stylesheet" href="/assets/site.css?v=1.5.0-0.4.0-400fea4">
+<!-- Appearance: catalog (generated), your settings, then apply before the page draws -->
+<script src="/assets/atmospheres/catalog.js?v=1.5.0-0.4.0-400fea4"></script>
+<script src="/assets/site-config.js?v=1.5.0-0.4.0-400fea4"></script>
+<script src="/assets/appearance-head.js?v=1.5.0-0.4.0-400fea4"></script>
+</head>
+<body>
+
+<!-- ===== Shared header: keep the same on every page ===== -->
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="mehtastable home">
+      <svg class="mark" viewBox="0 0 320 320" aria-hidden="true"><rect class="frame" x="52" y="52" width="216" height="216" rx="36" fill="none" stroke-width="14"/><rect class="face" x="88" y="114" width="58" height="24" rx="12"/><rect class="face" x="174" y="114" width="58" height="24" rx="12"/><rect class="face" x="88" y="172" width="144" height="24" rx="12"/></svg>
+      mehtastable
+    </a>
+    <nav aria-label="Main">
+      <a href="/research/" aria-current="page">Research</a>
+      <a href="/projects/">Projects</a>
+      <a href="/resume/">Résumé</a>
+      <a href="/#about" class="hide-sm">About</a>
+      <a href="/#contact" class="hide-sm">Contact</a>
+      <div class="appearance">
+        <button class="theme" id="appearanceBtn" type="button" aria-expanded="false" aria-controls="appearancePanel">◐ Appearance</button>
+        <div class="appearance-panel" id="appearancePanel" hidden>
+          <label>Theme<select id="themeSelect"></select></label>
+          <label>Background<select id="bgSelect"></select></label>
+          <label>Intensity<select id="intensitySelect"></select></label>
+          <button type="button" class="reset" id="appearanceReset">Reset to default</button>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- THESIS PAGE TEMPLATE: the two thesis pages already use this layout. Copy it for other long-form research, e.g. research/other/paper-name.html, and delete the robots "noindex" line on your copy. -->
+<main>
+  <div class="wrap page-head">
+    <p class="crumbs"><a href="/">Home</a> / <a href="/research/">Research</a> / [Title]</p>
+    
+    <article class="case">
+      <p class="eyebrow">Research · [YYYY]</p>
+      <h1>[Thesis title]</h1>
+      <p class="lede">[One-sentence summary a non-specialist could repeat.]</p>
+      
+      <div class="cta">
+        <a class="btn primary" href="#">Read the thesis (PDF) ↓</a>
+        <a class="btn" href="#">Code on GitHub ↗</a>
+        <a class="btn" href="#">Slides ↗</a>
+      </div>
+
+      <div class="meta">
+        <div><small>Degree</small>[B.S. / M.S., Major]</div>
+        <div><small>Institution</small>[University]</div>
+        <div><small>Advisor</small>[Name]</div>
+        <div><small>Year</small>[YYYY]</div>
+      </div>
+
+      <h2>Abstract</h2>
+      <p>[Paste or shorten the abstract: 3 to 5 sentences.]</p>
+
+      <div class="figure">[Key figure: put images in /assets/img/]</div>
+
+      <h2>Motivation</h2>
+      <p>[Why this question matters, in plain language.]</p>
+
+      <h2>Data</h2>
+      <p>[Source, size, and how you cleaned or reduced it.]</p>
+
+      <h2>Methods</h2>
+      <p>[Models, pipelines and the key decisions.]</p>
+
+      <h2>Results</h2>
+      <p class="result">[The headline finding, stated plainly, with a number if possible.]</p>
+      <p>[Supporting detail and figures.]</p>
+
+      <h2>Conclusions and future work</h2>
+      <p>[What it means, its limits, and what you'd do next.]</p>
+
+      <h2>Publications and presentations</h2>
+      <ul><li>[Title, venue, year]</li></ul>
+
+      <h2>Cite this work</h2>
+      <pre class="cite"><code>@thesis{quijano_YYYY,
+  author = {Jeremy Quijano},
+  title  = {[Thesis title]},
+  school = {[University]},
+  year   = {YYYY},
+  type   = {[Senior / Master's] thesis}
+}</code></pre>
+
+      <nav class="pager" aria-label="More research">
+        <a href="/research/">← All research</a>
+        <a href="#">Next →</a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<!-- ===== Shared footer ===== -->
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Jeremy Quijano</span>
+    <span>Styled with the Aether design system · Hosted on GitHub Pages</span>
+  </div>
+</footer>
+<script src="/assets/site.js?v=1.5.0-0.4.0-400fea4"></script>
+</body>
+</html>

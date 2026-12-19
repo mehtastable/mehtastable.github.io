@@ -7,31 +7,34 @@
 <meta name="description" content="Résumé of Jeremy Quijano: data science, machine learning and research experience.">
 <meta property="og:title" content="Résumé · Jeremy Quijano">
 <meta property="og:description" content="Résumé of Jeremy Quijano: data science, machine learning and research experience.">
-<link rel="icon" href="../assets/favicon.ico">
-<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/aether.css">
-<link rel="stylesheet" href="../assets/atmospheres/aether-atmospheres.css?v=1.5.0-0.4.0">
-<link rel="stylesheet" href="../assets/site.css?v=1.5.0-0.4.0">
-<script>/* Apply saved appearance before paint */try{const s=JSON.parse(localStorage.getItem("appearance")||"{}"),d=document.documentElement.dataset;if(s.theme){d.aetherTheme=s.theme;d.atmosphereTheme=s.theme}if(s.background&&s.background!=="recommended")d.atmosphereBackground=s.background;if(s.intensity)d.atmosphereIntensity=s.intensity}catch(e){}</script>
+<link rel="stylesheet" href="/assets/aether.css">
+<link rel="stylesheet" href="/assets/atmospheres/aether-atmospheres.css?v=1.5.0-0.4.0-400fea4">
+<link rel="stylesheet" href="/assets/site.css?v=1.5.0-0.4.0-400fea4">
+<!-- Appearance: catalog (generated), your settings, then apply before the page draws -->
+<script src="/assets/atmospheres/catalog.js?v=1.5.0-0.4.0-400fea4"></script>
+<script src="/assets/site-config.js?v=1.5.0-0.4.0-400fea4"></script>
+<script src="/assets/appearance-head.js?v=1.5.0-0.4.0-400fea4"></script>
 </head>
 <body>
 
 <!-- ===== Shared header: keep the same on every page ===== -->
 <header>
   <div class="wrap bar">
-    <a class="brand" href="../index.html" aria-label="mehtastable home">
+    <a class="brand" href="/" aria-label="mehtastable home">
       <svg class="mark" viewBox="0 0 320 320" aria-hidden="true"><rect class="frame" x="52" y="52" width="216" height="216" rx="36" fill="none" stroke-width="14"/><rect class="face" x="88" y="114" width="58" height="24" rx="12"/><rect class="face" x="174" y="114" width="58" height="24" rx="12"/><rect class="face" x="88" y="172" width="144" height="24" rx="12"/></svg>
       mehtastable
     </a>
     <nav aria-label="Main">
-      <a href="../data-science/index.html">Data science</a>
-      <a href="../builds/index.html">Builds</a>
-      <a href="../resume/index.html" aria-current="page">Résumé</a>
-      <a href="../index.html#about" class="hide-sm">About</a>
-      <a href="../index.html#contact" class="hide-sm">Contact</a>
+      <a href="/research/">Research</a>
+      <a href="/projects/">Projects</a>
+      <a href="/resume/" aria-current="page">Résumé</a>
+      <a href="/#about" class="hide-sm">About</a>
+      <a href="/#contact" class="hide-sm">Contact</a>
       <div class="appearance">
         <button class="theme" id="appearanceBtn" type="button" aria-expanded="false" aria-controls="appearancePanel">◐ Appearance</button>
         <div class="appearance-panel" id="appearancePanel" hidden>
@@ -47,7 +50,7 @@
 
 <main>
   <div class="wrap page-head resume-head">
-    <p class="crumbs"><a href="../index.html">Home</a> / Résumé</p>
+    <p class="crumbs"><a href="/">Home</a> / Résumé</p>
     <div class="resume-title">
       <div>
         <h1>Jeremy Quijano</h1>
@@ -60,7 +63,7 @@
         </ul>
       </div>
       <div class="cta no-print">
-        <a class="btn primary" href="../assets/resume.pdf" download>Download PDF ↓</a>
+        <a class="btn primary" href="/assets/resume.pdf" download>Download PDF ↓</a>
         <button class="btn" type="button" onclick="window.print()">Print</button>
       </div>
     </div>
@@ -121,20 +124,42 @@
 
         <section class="block">
           <h2>Education</h2>
+          <!-- Entry: one per school, newest first. Delete the note line if not needed. -->
           <article class="entry">
             <div class="entry-head">
-              <div><h3>[Degree, Major]</h3><div class="org">[University]</div></div>
+              <div><h3>[Ph.D., Field]</h3><div class="org">[School A]</div></div>
+              <div class="when">[YYYY] – present</div>
+            </div>
+            <p class="note">[Research area · advisor]</p>
+          </article>
+          <article class="entry">
+            <div class="entry-head">
+              <div><h3>[M.S., Major]</h3><div class="org">[School B]</div></div>
               <div class="when">[YYYY]</div>
             </div>
-            <p class="note">[Honors, relevant coursework or thesis title]</p>
+            <p class="note">[Thesis title or relevant coursework]</p>
+          </article>
+          <article class="entry">
+            <div class="entry-head">
+              <div><h3>[B.S., Major]</h3><div class="org">[School C]</div></div>
+              <div class="when">[YYYY]</div>
+            </div>
+            <p class="note">[Honors, senior thesis title]</p>
+          </article>
+          <article class="entry">
+            <div class="entry-head">
+              <div><h3>[Degree, program or transfer credits]</h3><div class="org">[School D]</div></div>
+              <div class="when">[YYYY–YYYY]</div>
+            </div>
+            <p class="note">[Relevant coursework]</p>
           </article>
         </section>
 
         <section class="block">
           <h2>Selected projects</h2>
           <ul class="proj-list">
-            <li><a href="../projects/project-template.html">[Project title]</a>: [one line on what it shows]</li>
-            <li><a href="../projects/project-template.html">[Project title]</a>: [one line on what it shows]</li>
+            <li><a href="/templates/project.html">[Project title]</a>: [one line on what it shows]</li>
+            <li><a href="/templates/project.html">[Project title]</a>: [one line on what it shows]</li>
           </ul>
         </section>
       </div>
@@ -166,7 +191,6 @@
     <span>Styled with the Aether design system · Hosted on GitHub Pages</span>
   </div>
 </footer>
-<script src="../assets/atmospheres/catalog.js?v=1.5.0-0.4.0"></script>
-<script src="../assets/site.js?v=1.5.0-0.4.0"></script>
+<script src="/assets/site.js?v=1.5.0-0.4.0-400fea4"></script>
 </body>
 </html>

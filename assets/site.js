@@ -5,9 +5,12 @@
 // update the kit, then run  python3 tools/sync_aether.py
 const CAT = window.AETHER_CATALOG || {};
 const THEMES = CAT.themes || [{ id: "midnight", label: "Midnight", bg: "deep-space" }];
-const BACKGROUNDS = CAT.backgrounds || [{ id: "recommended", label: "Match theme" }];
+const SITE = window.SITE_CONFIG || {};
+const BACKGROUNDS = (CAT.backgrounds || [{ id: "recommended", label: "Match theme" }]).slice();
+BACKGROUNDS.splice(1, 0, { id: "random", label: "Random each visit" });
 const INTENSITIES = CAT.intensities || [{ id: "balanced", label: "Balanced" }];
-const DEFAULTS = CAT.defaults || { theme: "midnight", background: "recommended", intensity: "balanced" };
+const DEFAULTS = Object.assign({ theme: "midnight", background: "recommended", intensity: "balanced" },
+  CAT.defaults || {}, SITE.defaultBackground ? { background: SITE.defaultBackground } : {});
 
 (function () {
   const root = document.documentElement;
@@ -19,13 +22,17 @@ const DEFAULTS = CAT.defaults || { theme: "midnight", background: "recommended",
   if (!BACKGROUNDS.some((b) => b.id === state.background)) state.background = DEFAULTS.background;
   if (!INTENSITIES.some((i) => i.id === state.intensity)) state.intensity = DEFAULTS.intensity;
 
-  function apply() {
+  function apply(save, reshuffle) {
     const theme = THEMES.find((t) => t.id === state.theme) || THEMES[0];
     d.aetherTheme = theme.id;            // core Aether tokens (midnight/daylight/obsidian)
-    d.atmosphereTheme = theme.id;        // Atmospheres palettes (all nine)
-    d.atmosphereBackground = state.background === "recommended" ? theme.bg : state.background;
+    d.atmosphereTheme = theme.id;        // Atmospheres palettes
+    d.atmosphereBackground = window.aetherResolveBackground
+      ? window.aetherResolveBackground(state.background, theme, reshuffle)
+      : (state.background === "recommended" || state.background === "random" ? theme.bg : state.background);
     d.atmosphereIntensity = state.intensity;
-    try { localStorage.setItem("appearance", JSON.stringify(state)); } catch (e) {}
+    // Only remember choices the visitor actually made, so changing site-config.js
+    // later still reaches everyone who never touched the menu.
+    if (save) try { localStorage.setItem("appearance", JSON.stringify(state)); } catch (e) {}
   }
 
   function fill(select, items, value) {
@@ -46,15 +53,17 @@ const DEFAULTS = CAT.defaults || { theme: "midnight", background: "recommended",
   fill(bgSel, BACKGROUNDS, state.background);
   fill(intSel, INTENSITIES, state.intensity);
 
-  themeSel && themeSel.addEventListener("change", () => { state.theme = themeSel.value; apply(); });
-  bgSel && bgSel.addEventListener("change", () => { state.background = bgSel.value; apply(); });
-  intSel && intSel.addEventListener("change", () => { state.intensity = intSel.value; apply(); });
+  themeSel && themeSel.addEventListener("change", () => { state.theme = themeSel.value; apply(true); });
+  // Choosing "Random each visit" from the menu draws a new one right away.
+  bgSel && bgSel.addEventListener("change", () => { state.background = bgSel.value; apply(true, state.background === "random"); });
+  intSel && intSel.addEventListener("change", () => { state.intensity = intSel.value; apply(true); });
 
   const reset = document.getElementById("appearanceReset");
   reset && reset.addEventListener("click", () => {
     state = { ...DEFAULTS };
     themeSel.value = state.theme; bgSel.value = state.background; intSel.value = state.intensity;
-    apply();
+    try { localStorage.removeItem("appearance"); } catch (e) {}
+    apply(false);
   });
 
   // Open/close the panel
@@ -65,7 +74,7 @@ const DEFAULTS = CAT.defaults || { theme: "midnight", background: "recommended",
   document.addEventListener("click", (e) => { if (panel && !panel.hidden && !panel.contains(e.target)) setOpen(false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") { setOpen(false); btn && btn.focus(); } });
 
-  apply();
+  apply(false);
 
   const yr = document.getElementById("yr");
   if (yr) yr.textContent = new Date().getFullYear();
