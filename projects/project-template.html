@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-aether-theme="midnight">
+<html lang="en" class="aether-atmosphere" data-aether-theme="midnight" data-atmosphere-theme="midnight" data-atmosphere-background="deep-space" data-atmosphere-artwork="auto" data-atmosphere-intensity="balanced">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,8 +13,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/aether.css">
+<link rel="stylesheet" href="../assets/atmospheres/aether-atmospheres.css">
 <link rel="stylesheet" href="../assets/site.css">
-<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.aetherTheme=t}catch(e){}</script>
+<script>/* Apply saved appearance before paint */try{const s=JSON.parse(localStorage.getItem("appearance")||"{}"),d=document.documentElement.dataset;if(s.theme){d.aetherTheme=s.theme;d.atmosphereTheme=s.theme}if(s.background&&s.background!=="recommended")d.atmosphereBackground=s.background;if(s.intensity)d.atmosphereIntensity=s.intensity}catch(e){}</script>
 </head>
 <body>
 
@@ -30,7 +31,15 @@
       <a href="../builds/index.html">Builds</a>
       <a href="../index.html#about" class="hide-sm">About</a>
       <a href="../index.html#contact" class="hide-sm">Contact</a>
-      <button class="theme" id="themeBtn" type="button" aria-label="Switch color theme">☾ Midnight</button>
+      <div class="appearance">
+        <button class="theme" id="appearanceBtn" type="button" aria-expanded="false" aria-controls="appearancePanel">◐ Appearance</button>
+        <div class="appearance-panel" id="appearancePanel" hidden>
+          <label>Theme<select id="themeSelect"></select></label>
+          <label>Background<select id="bgSelect"></select></label>
+          <label>Intensity<select id="intensitySelect"></select></label>
+          <button type="button" class="reset" id="appearanceReset">Reset to default</button>
+        </div>
+      </div>
     </nav>
   </div>
 </header>

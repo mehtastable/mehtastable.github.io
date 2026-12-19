@@ -1,7 +1,7 @@
 
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;font-family:var(--aether-font-family);font-size:var(--aether-font-size-base);line-height:var(--aether-line-height);color:var(--aether-text);background:var(--aether-background)}
+  body{margin:0;font-family:var(--aether-font-family);font-size:var(--aether-font-size-base);line-height:var(--aether-line-height);color:var(--aether-text);background:transparent}
   a{color:var(--aether-link)}
   a:focus-visible,button:focus-visible{outline:2px solid var(--aether-focus);outline-offset:3px;border-radius:4px}
   ::selection{background:var(--aether-selection)}
@@ -121,7 +121,21 @@
   .pager{display:flex;justify-content:space-between;gap:16px;margin-top:56px;padding-top:24px;border-top:1px solid var(--aether-border)}
   .pager a{text-decoration:none}
 
-  /* Optional page backgrounds: set data-aether-bg on <html>. Replace with your kit's backgrounds. */
-  [data-aether-bg="grid"] body{background-image:linear-gradient(var(--aether-border) 1px,transparent 1px),linear-gradient(90deg,var(--aether-border) 1px,transparent 1px);background-size:48px 48px;background-attachment:fixed}
-  [data-aether-bg="glow"] body{background-image:radial-gradient(ellipse at 20% -10%,color-mix(in srgb,var(--aether-primary) 18%,transparent),transparent 55%);background-attachment:fixed}
+
+  /* ---------- Aether Atmospheres ----------
+     The kit draws its background on .aether-atmosphere::before.
+     On this site that class sits on <html>, so pin the layer to the
+     viewport instead of stretching it over the whole page. */
+  html.aether-atmosphere{min-height:100%}
+  html.aether-atmosphere::before{position:fixed;inset:0}
   .case .eyebrow{color:var(--aether-primary)}
+
+  /* Appearance menu */
+  .appearance{position:relative;margin-left:6px}
+  .appearance .theme{margin-left:0}
+  .appearance-panel{position:absolute;right:0;top:calc(100% + 8px);width:250px;background:var(--aether-elevated);border:1px solid var(--aether-border);border-radius:var(--aether-radius-card);padding:14px;display:grid;gap:12px;box-shadow:0 12px 32px rgba(0,0,0,.35);z-index:20}
+  .appearance-panel[hidden]{display:none}
+  .appearance-panel label{display:grid;gap:4px;font-size:12px;color:var(--aether-muted)}
+  .appearance-panel select{width:100%;min-width:0;font:inherit;font-size:14px;color:var(--aether-text);background:var(--aether-surface);border:1px solid var(--aether-control-border);border-radius:var(--aether-radius-control);padding:8px 10px;min-height:40px}
+  .appearance-panel .reset{font:inherit;font-size:13px;background:none;border:0;color:var(--aether-link);text-align:left;padding:2px 0;cursor:pointer}
+  header{background:color-mix(in srgb,var(--aether-background) 82%,transparent)}
