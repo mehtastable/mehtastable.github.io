@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en" data-aether-theme="midnight" data-aether-font="ibm-plex-mono">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="meh.AIBench: compare open AI models across Macs, NVIDIA PCs and mini AI boxes. Speed, first response, memory fit, quality and cost.">
+<title>meh.AIBench</title>
+<meta name="claude:search" content="meh.AIBench: an interactive comparison tool for running open AI models locally. Pick models and machines (Macs, NVIDIA PCs, mini AI boxes) to see whether each model fits in memory and its estimated tokens per second against a baseline laptop. Also covers multi-user and multi-agent serving and remote access setups. Dark navy design-system styling with a fit-and-speed heatmap table.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20320%20320%22%3E%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2248%22%20fill%3D%22%2300022E%22/%3E%3Crect%20x%3D%2252%22%20y%3D%2252%22%20width%3D%22216%22%20height%3D%22216%22%20rx%3D%2236%22%20fill%3D%22none%22%20stroke%3D%22%23A0A0A0%22%20stroke-width%3D%229%22/%3E%3Crect%20x%3D%2288%22%20y%3D%22114%22%20width%3D%2258%22%20height%3D%2224%22%20rx%3D%2212%22%20fill%3D%22%2300FFFF%22/%3E%3Crect%20x%3D%22174%22%20y%3D%22114%22%20width%3D%2258%22%20height%3D%2224%22%20rx%3D%2212%22%20fill%3D%22%2300FFFF%22/%3E%3Crect%20x%3D%2288%22%20y%3D%22172%22%20width%3D%22144%22%20height%3D%2224%22%20rx%3D%2212%22%20fill%3D%22%23A78BFA%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="aether.css">
+<style>
+:root{ --app-accent: var(--aether-accent-violet-dark);
+  --brand: var(--aether-accent-violet-dark); /* AI project accent: logo mouth + wordmark dot, always on the dark header (as in meh.Finance) */ }
+[data-aether-theme="daylight"]{ --app-accent: var(--aether-accent-violet-light); }
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--aether-font-family);font-size:var(--aether-font-size-sm);font-weight:var(--aether-font-weight-body);line-height:var(--aether-line-height);color:var(--aether-text);background:var(--aether-background)}
+h1,h2,h3{font-weight:var(--aether-font-weight-heading);margin:0}
+button,input,select{font:inherit}
+a{color:var(--aether-link)}
+:focus-visible{outline:2px solid var(--aether-focus);outline-offset:3px}
+
+/* shell */
+.top{background:var(--aether-nav);color:var(--aether-nav-text);padding:var(--aether-space-16) var(--aether-space-24);display:flex;align-items:center;gap:var(--aether-space-16);flex-wrap:wrap}
+.top svg{width:36px;height:36px;flex:none}
+.top h1{font-size:var(--aether-font-size-md);font-weight:400}
+.top h1 b{font-weight:600}
+.top h1 i{font-style:normal;font-weight:700;color:var(--brand)}
+.top .sub{color:var(--aether-nav-muted);font-size:var(--aether-font-size-xs)}
+.top .spacer{flex:1}
+.top select{background:transparent;color:var(--aether-nav-text);border:1px solid var(--aether-nav-muted);border-radius:var(--aether-radius-control);padding:4px 8px}
+.top select option{color:#000}
+nav.tabs{display:flex;gap:2px;padding:0 var(--aether-space-24);background:var(--aether-surface);border-bottom:1px solid var(--aether-border);overflow-x:auto}
+nav.tabs button{background:none;border:0;color:var(--aether-muted);padding:var(--aether-space-12) var(--aether-space-16);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;min-height:var(--aether-control-min-height)}
+nav.tabs button[aria-selected="true"]{color:var(--aether-text);border-bottom-color:var(--aether-primary)}
+main{padding:var(--aether-space-24);max-width:var(--aether-page-max-width);margin:0 auto}
+section[role=tabpanel]{display:none}section[role=tabpanel].on{display:block}
+.lead{color:var(--aether-muted);margin:0 0 var(--aether-space-16);max-width:900px}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:var(--aether-space-12) var(--aether-space-20);align-items:flex-end;background:var(--aether-surface);border:1px solid var(--aether-border);border-radius:var(--aether-radius-card);padding:var(--aether-space-16);margin-bottom:var(--aether-space-16)}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:var(--aether-font-size-xs);color:var(--aether-muted)}
+select,input[type=number],input[type=text]{background:var(--aether-elevated);border:1px solid var(--aether-control-border);color:var(--aether-text);border-radius:var(--aether-radius-control);padding:8px 10px;min-height:40px;min-width:0}
+input[type=range]{accent-color:var(--aether-primary);width:180px}
+.btn{background:var(--aether-elevated);border:1px solid var(--aether-control-border);color:var(--aether-text);border-radius:var(--aether-radius-control);padding:8px 14px;min-height:40px;cursor:pointer}
+.btn:hover{border-color:var(--aether-primary)}
+.btn.primary{background:var(--aether-primary);color:var(--aether-primary-text);border-color:var(--aether-primary);font-weight:var(--aether-font-weight-semibold)}
+.val{color:var(--aether-text);font-weight:600}
+
+/* cards */
+.card{background:var(--aether-surface);border:1px solid var(--aether-border);border-radius:var(--aether-radius-card);padding:var(--aether-space-16)}
+.card h3{font-size:var(--aether-font-size-base);margin-bottom:var(--aether-space-12)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--aether-space-16)}
+.big{font-size:var(--aether-font-size-display);font-weight:700;line-height:1.1}
+.muted{color:var(--aether-muted)}
+.note{color:var(--aether-muted);font-size:var(--aether-font-size-xs)}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;font-size:13px}
+.kv>span:nth-child(odd){color:var(--aether-muted)}
+.callout{border-left:3px solid var(--aether-warning);background:var(--aether-elevated);padding:10px 12px;border-radius:0 var(--aether-radius-control) var(--aether-radius-control) 0;margin:10px 0;font-size:13px}
+.callout.info{border-left-color:var(--aether-info)}
+.callout.bad{border-left-color:var(--aether-error)}
+.tag{display:inline-block;font-size:11px;color:var(--aether-muted);border:1px solid var(--aether-border);border-radius:var(--aether-radius-small);padding:0 6px;margin:2px 4px 0 0}
+
+/* status (text label always shown alongside colour) */
+.s-fast{--s:var(--aether-success)}.s-ok{--s:var(--aether-info)}.s-slow{--s:var(--aether-warning)}.s-crawl{--s:var(--aether-error)}.s-no{--s:var(--aether-border)}
+.pill{display:inline-block;padding:2px 10px;border-radius:var(--aether-radius-pill);font-size:12px;font-weight:600;color:var(--s);border:1px solid var(--s)}
+
+/* picker */
+.pick-group{margin-top:var(--aether-space-12)}
+.pick-group h4{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--aether-muted);margin:0 0 6px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:flex;align-items:center;gap:6px;background:var(--aether-elevated);border:1px solid var(--aether-border);border-radius:var(--aether-radius-control);padding:4px 8px;cursor:pointer;font-size:13px}
+.chip.on{border-color:var(--aether-primary)}
+.chip select{min-height:0;padding:1px 4px;font-size:12px}
+.chip .base{font-size:10px;color:var(--app-accent);border:1px solid var(--app-accent);border-radius:4px;padding:0 4px}
+
+/* matrix */
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--aether-muted);margin:0 0 10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--s)}
+.tablewrap{overflow:auto;border:1px solid var(--aether-border);border-radius:var(--aether-radius-card);max-height:74vh;background:var(--aether-surface)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--aether-border);text-align:left;white-space:nowrap}
+thead th{position:sticky;top:0;background:var(--aether-elevated);z-index:2;font-weight:600;font-size:12px;vertical-align:bottom}
+thead th .sub,tbody th .sub{display:block;color:var(--aether-muted);font-weight:400;font-size:11px}
+tbody th{position:sticky;left:0;background:var(--aether-surface);z-index:1;font-weight:500}
+thead th:first-child{left:0;z-index:3}
+th.isbase{box-shadow:inset 0 -3px 0 var(--app-accent)}
+td.cell{text-align:center;cursor:pointer;font-weight:600;min-width:92px;position:relative;border-left:1px solid var(--aether-border)}
+td.cell::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--s)}
+td.cell small{display:block;font-weight:400;font-size:10.5px;color:var(--aether-muted)}
+td.cell.s-no{color:var(--aether-muted);font-weight:400}
+td.cell.meas{font-style:normal;background:color-mix(in srgb,var(--app-accent) 10%,transparent)}
+td.cell:hover{outline:2px solid var(--aether-primary);outline-offset:-2px}
+.plain td,.plain th{position:static}
+
+/* membar */
+.bar{height:22px;background:var(--aether-elevated);border-radius:6px;position:relative;overflow:hidden;margin:6px 0 4px;border:1px solid var(--aether-border)}
+.bar>div{position:absolute;top:0;bottom:0}
+.bar .cap{width:2px;background:var(--aether-text)}
+
+/* remote diagram */
+.diagram{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center;margin:8px 0 4px}
+.node{background:var(--aether-elevated);border:1px solid var(--aether-border);border-radius:var(--aether-radius-card);padding:12px;font-size:13px}
+.node b{display:block;margin-bottom:4px}
+.node.accent{border-color:var(--app-accent)}
+.arrow{color:var(--aether-muted);text-align:center;font-size:12px}
+@media (max-width:760px){.diagram{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}}
+/* charts — Aether chart guidance: AI projects use the violet accent; categorical order starts cyan, violet, amber.
+   Single-series charts = violet (--cA). Two-series = cyan (--c1) then violet (--c2).
+   Cyan = Aether scale cyan-7; violet = Aether accent violet (dark theme one step deeper to pass the chart lightness check). */
+:root,[data-aether-theme="midnight"],[data-aether-theme="obsidian"]{--c1:#009999;--c2:#9F7EF8;--cA:#9F7EF8}
+[data-aether-theme="daylight"]{--c1:#009999;--c2:#6D28D9;--cA:#6D28D9}
+.chart{width:100%;position:relative}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart text{font-family:var(--aether-font-family);font-size:11.5px;fill:var(--aether-muted)}
+.chart text.ink{fill:var(--aether-text)}
+.chart text.halo{paint-order:stroke;stroke:var(--aether-surface);stroke-width:5px;stroke-linejoin:round}
+.chart text.strong{fill:var(--aether-text);font-weight:600}
+.chart .grid{stroke:var(--aether-border);stroke-width:1;opacity:.6}
+.chart .ref{stroke:var(--aether-muted);stroke-width:1.5;stroke-dasharray:6 4}
+.chart .hit{fill:transparent;cursor:default}
+.chart .hit:hover{fill:var(--aether-text);opacity:.05}
+.chart-head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;justify-content:space-between;margin-bottom:10px}
+.chart-head h3{margin:0}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--aether-muted)}
+.key i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.key i.dot{width:9px;height:9px;border-radius:50%}
+.key i.ring{width:9px;height:9px;border-radius:50%;background:transparent!important;border:2px solid var(--cA)}
+#tip{position:fixed;pointer-events:none;z-index:50;background:var(--aether-elevated);color:var(--aether-text);border:1px solid var(--aether-border);border-radius:var(--aether-radius-control);padding:8px 10px;font-size:12px;line-height:1.45;max-width:300px;box-shadow:0 6px 20px rgba(0,0,0,.35);display:none}
+#tip b{font-weight:600}
+.prose{max-width:920px}.prose h2{font-size:var(--aether-font-size-md);margin:28px 0 8px}.prose p,.prose li{color:var(--aether-text)}
+code,pre{font-family:var(--aether-font-family);background:var(--aether-elevated);border:1px solid var(--aether-border);border-radius:var(--aether-radius-small)}
+code{padding:1px 5px;font-size:12.5px}
+pre{padding:10px 12px;overflow:auto;font-size:12.5px}
+</style>
+</head>
+<body>
+<header class="top">
+  <svg viewBox="0 0 320 320" role="img" aria-label="meh.AIBench logo"><rect x="52" y="52" width="216" height="216" rx="36" fill="none" stroke="#A0A0A0" stroke-width="9"/><rect x="88" y="114" width="58" height="24" rx="12" fill="#00FFFF"/><rect x="174" y="114" width="58" height="24" rx="12" fill="#00FFFF"/><rect x="88" y="172" width="144" height="24" rx="12" fill="var(--brand)"/></svg>
+  <div><h1><b>meh</b><i>.</i>AIBench</h1><div class="sub" id="updated"></div></div>
+  <div class="spacer"></div>
+  <label class="sub">Theme <select id="theme"><option value="midnight">Midnight</option><option value="daylight">Daylight</option><option value="obsidian">Obsidian</option></select></label>
+</header>
+<nav class="tabs" role="tablist" id="tabs">
+  <button role="tab" data-t="compare" aria-selected="true">Compare systems</button>
+  <button role="tab" data-t="detail">Model × system</button>
+  <button role="tab" data-t="quality">Quality</button>
+  <button role="tab" data-t="multi">Multi-user &amp; agents</button>
+  <button role="tab" data-t="remote">Remote access</button>
+  <button role="tab" data-t="data">Models &amp; systems data</button>
+  <button role="tab" data-t="how">How it works</button>
+</nav>
+<div id="tip" role="tooltip"></div>
+<main>
+
+<!-- COMPARE -->
+<section role="tabpanel" id="compare" class="on">
+  <p class="lead">Estimated <b>single-user generation speed</b> for each model on each machine, and how many times faster that is than the baseline. Click any cell for the breakdown.</p>
+  <div class="controls">
+    <label class="f">Baseline <select id="baseline"></select></label>
+    <label class="f">Quantization <select id="quant"></select></label>
+    <label class="f">Context <select id="ctx"></select></label>
+    <label class="f">Show models <select id="mfilter"><option value="all">All</option><option value="small">≤ 20 GB at Q4</option><option value="moe">MoE only</option><option value="dense">Dense only</option></select></label>
+    <label class="f">Cell shows <select id="cellMode"><option value="both">tok/s + vs baseline</option><option value="tps">tok/s only</option><option value="rel">vs baseline only</option></select></label>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <strong>Systems to compare</strong> <span class="note">— tick to include; pick memory where a machine comes in several sizes.</span>
+    <div id="pick"></div>
+  </div>
+  <div class="legend">
+    <span class="s-fast"><i></i>≥ 40 tok/s · snappy</span>
+    <span class="s-ok"><i></i>15–40 · comfortable</span>
+    <span class="s-slow"><i></i>6–15 · usable but slow</span>
+    <span class="s-crawl"><i></i>&lt; 6 · painful</span>
+    <span>✓ measured by users (shaded) · — doesn't fit · ↯ spills to system RAM · * needs raised GPU memory limit</span>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <div class="chart-head">
+      <div><h3 id="cTitle"></h3><div class="note" id="cSub"></div>
+        <div class="legend" id="cKey" style="margin:8px 0 0"></div></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <label class="f">Chart <select id="cMode"><option value="speed">Speed</option><option value="rel">Times faster than baseline</option><option value="mem">Memory fit</option><option value="ttft">Time to first response</option><option value="total">Full answer time</option><option value="price">Price</option><option value="cpp">Cost per tok/s</option></select></label>
+        <label class="f tcontrol">Prompt length <select id="cPrompt"><option value="500">0.5K · short chat</option><option value="2000" selected>2K · chat with context</option><option value="8000">8K · code file</option><option value="32000">32K · long document</option><option value="128000">128K · book / big codebase</option></select></label>
+        <label class="f tcontrol">Answer length <select id="cOut"><option value="300">300 tokens · short</option><option value="1000" selected>1,000 tokens · detailed</option><option value="4000">4,000 tokens · long / reasoning</option></select></label>
+        <label class="f">Model <select id="cModel"></select></label>
+      </div>
+    </div>
+    <div class="chart" id="cChart"></div>
+    <details style="margin-top:10px"><summary>Cost assumptions (US prices, checked Dec 2026)</summary>
+      <div class="controls" style="margin:10px 0 0;border:0;padding:0;background:none">
+        <label class="f">Base PC for GPU builds ($) <input type="number" id="kBase" min="0" step="50"></label>
+        <label class="f">Electricity ($ per kWh) <input type="number" id="kKwh" min="0" step="0.01"></label>
+        <label class="f">Hours generating per day <input type="number" id="kHours" min="0" max="24" step="0.5"></label>
+      </div>
+      <p class="note">GPU PCs = card street price + base PC (CPU, motherboard, 64 GB DDR5, PSU, case, SSD). The 64 GB DDR5 kit alone costs about $1,000 right now. Prices moved fast in 2026 because of the memory shortage; the monthly refresh updates them. Electricity defaults to $0.15/kWh, so set your own rate.</p>
+    </details>
+  </div>
+  <div class="tablewrap"><table id="mtx"></table></div>
+  <p class="note">✓ cells show the median of published user measurements (short context, no speculative decoding, at Q4). Other cells are estimates calibrated against measurements; see the accuracy check in How it works. Speeds assume a 4K-token conversation so far. Time before the first word isn't shown.</p>
+</section>
+
+<!-- DETAIL -->
+<section role="tabpanel" id="detail">
+  <div class="controls">
+    <label class="f">Model <select id="dModel"></select></label>
+    <label class="f">System <select id="dHw"></select></label>
+    <label class="f">Memory (GB) <select id="dMem"></select></label>
+    <label class="f">Quantization <select id="dQuant"></select></label>
+    <label class="f">Context <select id="dCtx"></select></label>
+    <label class="f">Conversation so far <select id="dFill"><option value="512">0.5K</option><option value="4096" selected>4K</option><option value="16384">16K</option><option value="32768">32K</option><option value="65536">64K</option><option value="131072">128K</option></select></label>
+    <label class="f">KV cache precision <select id="dKv"><option value="1">FP16 (default)</option><option value="0.5">Q8 (-ctk q8_0)</option><option value="0.28">Q4</option></select></label>
+  </div>
+  <div class="grid" id="dOut"></div>
+</section>
+
+<!-- QUALITY -->
+<section role="tabpanel" id="quality">
+  <p class="lead">Speed is only half of it: a fast model that gives worse answers isn't a win. This plots each model's <b>benchmark quality</b> against how fast it runs on the machine you pick. Up and to the right is better.</p>
+  <div class="controls">
+    <label class="f">System <select id="qHw"></select></label>
+    <label class="f">Memory (GB) <select id="qMem"></select></label>
+    <label class="f">Quantization <select id="qQuant"></select></label>
+    <label class="f">Quality index <select id="qVer"><option value="v5">Artificial Analysis v5 (current)</option><option value="v4">Artificial Analysis v4 (Apr 2026)</option></select></label>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <div class="chart-head"><div><h3 id="qTitle"></h3><div class="note" id="qSub"></div></div>
+      <div class="legend" style="margin:0"><span class="s-fast"><i></i>Snappy ≥ 40 tok/s</span><span class="s-ok"><i></i>Comfortable 15–40</span><span class="s-slow"><i></i>Slow 6–15</span><span class="s-crawl"><i></i>Painful &lt; 6</span></div></div>
+    <div class="chart" id="qChart"></div>
+    <p class="note" id="qMissing"></p>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Quality scores</h3><div class="tablewrap" style="max-height:none;border:0"><table id="qTab" class="plain"></table></div>
+      <p class="note">Scores from the Artificial Analysis Intelligence Index, a composite of agentic, coding, knowledge and science benchmarks at each model's highest reasoning setting. v5 (current) uses harder tests and rescored older models much lower, so <b>scores never compare across versions</b>. Blank = not scored on that version.</p></div>
+    <div class="card"><h3>What quantization costs in accuracy</h3>
+      <table class="plain"><thead><tr><th>Quant</th><th>Size vs Q4_K_M</th><th>Accuracy lost</th></tr></thead><tbody id="qLoss"></tbody></table>
+      <p class="note">Average of five benchmarks on Llama 3.1 8B, relative to full precision. 4-bit and up stay within about half a percent; 3-bit starts to hurt. Other models may differ, especially small ones. <span id="qLossSrc"></span></p>
+      <h3 style="margin-top:16px">Long inputs</h3>
+      <p style="margin:0">Fitting a long document in memory doesn't guarantee the model uses it well: accuracy on long inputs varies a lot between models and usually drops as inputs grow. The v5 index includes a long-context reasoning test (AA-LCR), so it partly reflects this. Speed effects of long inputs are in the Compare and Model × system tabs.</p></div>
+  </div>
+</section>
+
+<!-- MULTI -->
+<section role="tabpanel" id="multi">
+  <p class="lead">Several people chatting, or several agents working at once, all hit the same model at the same time. Two things change: <b>memory</b> (every active conversation keeps its own context in memory) and <b>speed</b> (whether the server queues requests or batches them together).</p>
+  <div class="controls">
+    <label class="f">Model <select id="uModel"></select></label>
+    <label class="f">System <select id="uHw"></select></label>
+    <label class="f">Memory (GB) <select id="uMem"></select></label>
+    <label class="f">Quantization <select id="uQuant"></select></label>
+    <label class="f">Context per user/agent <select id="uCtx"></select></label>
+    <label class="f">Concurrent users / agents <span class="val" id="uNv">4</span><input type="range" id="uN" min="1" max="32" value="4"></label>
+    <label class="f">Server software <select id="uRt"></select></label>
+    <label class="f">Also keep loaded (e.g. small helper model) <select id="uModel2"></select></label>
+  </div>
+  <div class="grid" id="uOut"></div>
+  <div class="prose">
+    <h2>Multiple agents on one machine</h2>
+    <p>An "agent" is just a program that calls the model in a loop. Running several (a planner plus sub-agents, or parallel coding agents) looks to the server exactly like several users. What's different about agents:</p>
+    <ul>
+      <li><b>They need long context.</b> Ollama's own guidance is at least 64K tokens for agents, web search and coding tools, and Ollama defaults to only 4K on machines under 24 GB. Every agent gets that context, so memory adds up fast.</li>
+      <li><b>They re-read a lot.</b> Each step resends the growing conversation, so prompt processing matters more than for chat. Prefix caching (SGLang, vllm-mlx, llama.cpp's slot cache) avoids re-reading the shared start of each prompt.</li>
+      <li><b>Two models are common.</b> A capable model for planning plus a small fast one for simple steps. Both must stay loaded (in Ollama, <code>OLLAMA_MAX_LOADED_MODELS</code>), so add both sizes.</li>
+      <li><b>MoE models suit agents.</b> Few active parameters means fast generation, but batching helps them less than dense models because each request hits different experts.</li>
+    </ul>
+    <h2>Multiple people</h2>
+    <p>For a household or small team, the usual stack is <b>Open WebUI</b> (a ChatGPT-style web app with accounts, roles and per-group model access) in front of Ollama, llama.cpp server or vLLM. Open WebUI just passes each request through; whether requests run together or wait in line is decided by the server software (Ollama queues one at a time unless you raise <code>OLLAMA_NUM_PARALLEL</code>). For more than about five people at once, or many agents, vLLM/SGLang on an NVIDIA box (or vllm-mlx on a Mac) is the step up.</p>
+  </div>
+</section>
+
+<!-- REMOTE -->
+<section role="tabpanel" id="remote">
+  <p class="lead">Run the model on one capable machine at home and use it from your laptop, phone, or other people's devices. Your device sends text and gets text back, so it doesn't need a powerful chip.</p>
+  <div class="card">
+    <h3>Typical setup</h3>
+    <div class="diagram">
+      <div class="node"><b>Your devices</b>Laptop (e.g. the M1 Air), phone, tablet, coding tools (VS Code, agents)</div>
+      <div class="arrow">private network<br>→</div>
+      <div class="node accent"><b>Tailscale / WireGuard</b>Encrypted tunnel; only your devices can reach the server. No ports open to the internet.</div>
+      <div class="arrow">→</div>
+      <div class="node"><b>Home AI server</b>Mac mini / Mac Studio / NVIDIA PC running Ollama, LM Studio, llama.cpp or vLLM, plus Open WebUI for accounts</div>
+    </div>
+    <p class="note">Network latency adds a fraction of a second before the first word; after that, generation speed is the server's speed, not your device's.</p>
+  </div>
+  <div class="grid" style="margin-top:16px" id="remoteCards"></div>
+  <div class="prose">
+    <h2>Step by step (Ollama + Tailscale)</h2>
+    <ol>
+      <li>Install Tailscale on the server and every device you'll use, signed in to the same account (or share the server with family/teammates).</li>
+      <li>Make the server listen beyond localhost. On a Mac: <code>launchctl setenv OLLAMA_HOST "0.0.0.0:11434"</code> then restart Ollama. On Linux: add <code>Environment="OLLAMA_HOST=0.0.0.0"</code> to the systemd service. On Windows: set <code>OLLAMA_HOST</code> as a user environment variable. In LM Studio, turn on "Serve on local network" in the Developer tab.</li>
+      <li>Allow that port only on the Tailscale interface in the firewall, not the whole internet.</li>
+      <li>From your laptop, point apps at <code>http://&lt;server-tailscale-name&gt;:11434</code> (Ollama) or <code>:1234</code> (LM Studio). Both speak an OpenAI-compatible API, so most tools just need the base URL.</li>
+      <li>For other people, run Open WebUI on the server with sign-ups set to "pending" so you approve each account, and share only the web UI (port 3000), not the raw model API.</li>
+    </ol>
+    <div class="callout bad"><b>Don't port-forward the model API.</b> Ollama has no login of its own. Scans have found about 175,000 Ollama servers open on the public internet. Use a private tunnel, and put authentication in front of anything shared.</div>
+    <h2>Keeping the server available</h2>
+    <ul>
+      <li>Laptops make poor servers: they sleep when the lid closes and fanless ones throttle. A desktop that's always on works better: Mac mini, Mac Studio, a mini AI box, or a PC.</li>
+      <li>On a Mac server, turn on "Prevent automatic sleeping when the display is off" and "Wake for network access" in Energy settings.</li>
+      <li>Set models to stay loaded (Ollama <code>OLLAMA_KEEP_ALIVE</code>) so the first request after a break doesn't wait for a reload.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- DATA -->
+<section role="tabpanel" id="data">
+  <h2 style="font-size:var(--aether-font-size-md);margin-bottom:8px">Models</h2>
+  <p class="note">"Active" is what must be read from memory for every generated token, which is what sets speed for MoE models. Sizes are published Q4 downloads where available.</p>
+  <div class="tablewrap" style="max-height:none"><table id="mtab" class="plain"></table></div>
+  <h2 style="font-size:var(--aether-font-size-md);margin:24px 0 8px">Systems</h2>
+  <div class="tablewrap" style="max-height:none"><table id="htab" class="plain"></table></div>
+  <div class="card" style="margin-top:16px;max-width:980px">
+    <h3>Add a system</h3>
+    <div class="controls" style="margin:0;border:0;padding:0;background:none">
+      <label class="f">Name <input type="text" id="cName" placeholder="My desktop"></label>
+      <label class="f">Type <select id="cKind"><option value="unified">Mac / unified memory</option><option value="gpu">PC with NVIDIA GPU</option><option value="apu">Mini AI box (APU)</option><option value="cpu">CPU only</option></select></label>
+      <label class="f">Memory GB (VRAM or total RAM) <input type="number" id="cMem" value="24" min="1"></label>
+      <label class="f">Bandwidth GB/s <input type="number" id="cBw" value="300" min="1"></label>
+      <label class="f">System RAM GB (PCs only) <input type="number" id="cSys" value="64" min="0"></label>
+      <label class="f">Price $ (optional) <input type="number" id="cUsd" min="0" step="50"></label>
+      <label class="f">Power W (optional) <input type="number" id="cW" min="0" step="10"></label>
+      <button class="btn primary" id="cAdd">Add</button>
+    </div>
+    <p class="note" id="cMsg" role="status"></p>
+    <p class="note">Custom systems are saved in this browser only and never sent anywhere.</p>
+  </div>
+</section>
+
+<!-- HOW -->
+<section role="tabpanel" id="how">
+  <div class="grid" id="rtCards"></div>
+  <div class="prose">
+    <h2>How the estimate works</h2>
+    <p>Generating each token means reading the model's active weights, plus the conversation's stored context, from memory once. So time per token ≈ <code>bytes read ÷ (bandwidth × efficiency) + a small fixed overhead</code>. Memory <i>capacity</i> decides whether a model runs at all; memory <i>bandwidth</i> decides how fast.</p>
+    <p><b>Calibrated against real results.</b> Each chip's efficiency is the median found in published measurements of models <i>not</i> in this app, mainly llama.cpp's fixed benchmark (Llama 2 7B, run the same way on nearly every machine). The measurements of models that <i>are</i> in the app aren't used for calibration, so the table below is an honest check.</p>
+    <h2>Accuracy check: estimate vs. measured</h2>
+    <div class="card" style="margin-bottom:12px"><div class="chart-head"><div><h3>Estimated vs. measured</h3><div class="note">Each dot is one published result. Dots on the dashed line are exact; the shaded band is ±20%.</div></div>
+      <div class="key"><span><i class="dot" style="background:var(--cA)"></i>Short context (≤ 8K)</span><span><i class="ring"></i>Long context</span></div></div>
+      <div class="chart" id="accChart"></div></div>
+    <div class="tablewrap" style="max-height:none"><table id="acc" class="plain"></table></div>
+    <p class="note" id="accSum"></p>
+    <ul>
+      <li><b>Weights</b>: published Q4 size, rescaled by bits per weight for other quants (Q4_K_M ≈ 4.85, Q8_0 ≈ 8.5).</li>
+      <li><b>Per-token read</b>: all weights for dense models; active parameters (+15%) for MoE.</li>
+      <li><b>Efficiency</b>: per chip, from measurements (see Systems table). Typical: M1/M5/M5 Pro and Strix Halo about 80%, NVIDIA 71–84%, Ultra chips only 45–61%. Chips with no measurements borrow from a sibling chip or a family default.</li>
+      <li><b>Overhead per token</b>: 0.4 ms for dense models, 2 ms for MoE (expert routing), 3.5 ms for the Qwen 35B-A3B family. These were fitted to measured gpt-oss and Qwen MoE results, which spread widely (0.5–7 ms), so MoE estimates are the least certain.</li>
+      <li><b>Context read</b>: each token also reads the stored context. The comparison table assumes 4K tokens so far; the Model × system view lets you change it.</li>
+      <li><b>Usable memory</b>: Macs give the GPU about 2/3 of RAM (≤ 32 GB) or 3/4 (36 GB+) by default; this can be raised with <code>sudo sysctl iogpu.wired_limit_mb=…</code>, shown as *. GPUs: VRAM − 1 GB. Strix Halo: up to 96 GB.</li>
+      <li><b>KV cache</b>: rough per-model figure, ±50%. Recent Qwen, Gemma and gpt-oss models use attention designs that need far less than older models.</li>
+      <li><b>Offload</b> (PCs): what doesn't fit in VRAM is read from system RAM (assumed 64 GB at 80 GB/s), which dominates the time.</li>
+      <li><b>Concurrency</b>: total throughput ≈ single-user × N<sup>a</sup>. a was fitted to an RTX 4090 test (Ollama 62 → 155 tok/s, vLLM 71 → 920 tok/s at 50 users); llama.cpp and vllm-mlx values are assumptions in between.</li>
+    </ul>
+    <h2>First response and full answer time</h2>
+    <ul>
+      <li><b>Prompt reading</b> (prefill) is limited by compute, not bandwidth. Each chip's speed comes from llama.cpp's measured pp512 on the same 7B test used for calibration (Apple, CUDA, Strix Halo and 7900 XTX results). For other models it's scaled by active parameters: a model with half the active parameters reads about twice as fast.</li>
+      <li><b>MoE models read prompts less efficiently</b> than their active size suggests. Measured ratios: gpt-oss ≈ 0.6, the Qwen 35B-A3B family ≈ 0.25, other MoE assumed 0.45.</li>
+      <li><b>Long prompts read slower</b> as attention work grows. This is assumed: speed halves by 32K tokens. Real behavior depends on the model's attention design.</li>
+      <li>Time to first response = prompt tokens ÷ prompt speed + 0.15 s. Full answer = that + answer tokens ÷ generation speed (at the filled context). The R9700 and CPU-only systems have no measured prompt speed, so they show no first-response time.</li>
+    </ul>
+    <h2>Quality</h2>
+    <ul>
+      <li>Model quality = the Artificial Analysis Intelligence Index at each model's highest reasoning setting. v5 is current; v4 (April 2026) is shown for models v5 hasn't scored. Versions are never mixed in one chart.</li>
+      <li>Quantization accuracy loss comes from a 2026 study of llama.cpp quants on Llama 3.1 8B: about 0.5% at Q4_K_M and 2% at Q3_K_M. Models that ship in their own 4-bit format (gpt-oss) get no extra penalty.</li>
+      <li>Reasoning settings make models write many more tokens before answering, which multiplies the full answer time. Use the 4,000-token answer length to see that effect.</li>
+    </ul>
+    <h2>Cost estimates</h2>
+    <ul>
+      <li><b>Prices</b> are US list or street prices checked in mid-December 2026: Apple's store for Macs (by memory size), maker list prices for DGX Spark and Framework's Strix Halo desktop, street prices for new GPUs, and eBay sold medians for used RTX 3090/4090. Sources are in the Systems table.</li>
+      <li><b>GPU PCs</b> add an editable base-PC cost to the card. The 2026 memory shortage pushed a 64 GB DDR5 kit to about $1,000 and an RTX 5090 to about 3.5× its $1,999 launch price, so these numbers are volatile.</li>
+      <li><b>Cost per tok/s</b> = price ÷ generation speed for the chosen model (measured if available). It ignores resale value, and the fact that a bigger machine also runs models a smaller one can't.</li>
+      <li><b>Power</b> is approximate whole-system draw while generating. Strix Halo, DGX Spark, M4 Max and M3 Ultra figures are measured; the rest are estimates. Electricity = watts × hours per day × 30 × your $/kWh.</li>
+    </ul>
+    <h2>Calibration checks</h2>
+    <ul>
+      <li>llama.cpp benchmark thread: 7B Q4_0 at 83 tok/s on M4 Max (546 GB/s), about 55% of theoretical.</li>
+      <li>RTX 3070 (448 GB/s): about 80 tok/s on 8B Q4_K_M, about 80% of theoretical.</li>
+      <li>Strix Halo: about 215 of 256 GB/s measured.</li>
+      <li>M1: 14.15 tok/s on llama.cpp's 7B test and about 12 tok/s on Llama 3.1 8B in Ollama, both measured. The old fixed 60% factor underestimated the M1 by about 25%.</li>
+      <li>Tom's Hardware found M4 Max beat GB10 by 27–82% depending on model, not the flat 2× bandwidth suggests, so treat cross-platform gaps as approximate.</li>
+    </ul>
+    <h2>Not modeled</h2>
+    <p>Speculative decoding, multi-GPU tensor parallel, laptop throttling (fanless Airs slow down on long runs), how well each model actually uses very long inputs, and differences between GPU-core variants of the same chip beyond what's noted.</p>
+    <label class="f" style="max-width:320px;margin-top:14px">Global efficiency multiplier <span class="val" id="effV">1.00×</span><input type="range" id="eff" min="0.6" max="1.4" step="0.05" value="1"></label>
+    <h2>Measured results</h2>
+    <p class="note" id="measNote"></p>
+    <h2>Your settings</h2>
+    <p>Your selections, baseline, theme, cost assumptions and any custom systems are stored only in this browser. Nothing is sent anywhere.</p>
+    <button class="btn" id="resetAll" type="button">Reset saved settings</button>
+    <h2>Update log</h2>
+    <ul id="changelog"></ul>
+    <h2>Sources</h2>
+    <ul id="srcList"></ul>
+  </div>
+</section>
+</main>
+
+<script src="data.js"></script>
+<script>
+const D = window.LAC_DATA;
+const SRC = D.sources, MODELS = D.models, HW = D.systems.map(h=>({...h}));
+const QUANTS = [
+  {id:"Q3_K_M",bpw:3.9, label:"Q3_K_M · smaller, noticeably worse"},
+  {id:"Q4_K_M",bpw:4.85,label:"Q4_K_M · usual sweet spot"},
+  {id:"Q5_K_M",bpw:5.7, label:"Q5_K_M"},
+  {id:"Q6_K",  bpw:6.6, label:"Q6_K"},
+  {id:"Q8_0",  bpw:8.5, label:"Q8_0 · near-lossless"},
+  {id:"FP16",  bpw:16,  label:"FP16 · full precision"}
+];
+const CTXS = [4096,8192,16384,32768,65536,131072,262144];
+
+/* ---------- persistence (per browser) ---------- */
+const store={get(k,d){try{const v=localStorage.getItem("lac2_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("lac2_"+k,JSON.stringify(v))}catch(e){}}};
+/* Everything saved in the browser is re-validated on load, so a bad or tampered value can't break the page. */
+const num=(v,lo,hi,d)=>{v=Number(v);return Number.isFinite(v)&&v>=lo&&v<=hi?v:d};
+const cleanName=t=>String(t||"").replace(/[^\p{L}\p{N} .,+()\/_#-]/gu,"").trim().slice(0,40)||"Custom system";
+function cleanCustom(c){
+  if(!c||typeof c!=="object"||!/^c\d{1,16}$/.test(String(c.id))) return null;
+  const kind=["gpu","unified","apu","cpu"].includes(c.kind)?c.kind:"gpu", mem=num(Array.isArray(c.mem)?c.mem[0]:c.mem,1,2048,null), bw=num(c.bw,1,20000,null);
+  if(mem==null||bw==null) return null;
+  return {id:String(c.id),group:"Custom",name:cleanName(c.name),kind,vendor:kind==="unified"?"apple":kind==="cpu"?"x86":"nvidia",mem:[mem],def:mem,bw,
+    sys:num(c.sys,0,4096,64),custom:true,usd:num(c.usd,0,1e7,null),watts:num(c.watts,0,10000,null)};
+}
+const customRaw=store.get("custom",[]);
+const custom=(Array.isArray(customRaw)?customRaw:[]).slice(0,30).map(cleanCustom).filter(Boolean);
+custom.forEach(c=>HW.push(c));
+const selRaw=store.get("sel", D.defaults.selected);
+let sel=(Array.isArray(selRaw)?selRaw:D.defaults.selected).filter(id=>typeof id==="string"&&HW.some(h=>h.id===id));
+const memRaw=store.get("mem", {}); let memSel={};
+if(memRaw&&typeof memRaw==="object") for(const [k,v] of Object.entries(memRaw)){const h=HW.find(x=>x.id===k); if(h&&h.mem.includes(Number(v))) memSel[k]=Number(v);}
+let baseline = store.get("baseline", D.defaults.baseline);
+if(typeof baseline!=="string"||!HW.some(h=>h.id===baseline)) baseline = D.defaults.baseline;
+let effMul = 1;
+
+const $=s=>document.querySelector(s);
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c])}
+const fmt=(n,d=1)=> n>=100?Math.round(n).toString():n.toFixed(d);
+const hwById=id=>HW.find(h=>h.id===id), mById=id=>MODELS.find(m=>m.id===id);
+const memFor=h=> memSel[h.id] ?? h.def;
+const bwFor=(h,mem)=> (h.bwByMem && h.bwByMem[String(mem)]) || h.bw;
+const srcLink=k=> SRC[k]?`<a href="${SRC[k].u}" target="_blank" rel="noopener">source</a>`:"custom";
+
+/* ---------- theme ---------- */
+let theme = store.get("theme","midnight"); if(!["midnight","daylight","obsidian"].includes(theme)) theme="midnight";
+document.documentElement.dataset.aetherTheme = theme; $("#theme").value = theme;
+$("#theme").onchange=e=>{document.documentElement.dataset.aetherTheme=e.target.value;store.set("theme",e.target.value);if(window.renderAll){renderAll();renderAcc()}};
+
+/* ---------- model math ---------- */
+function weightsGB(m,q){const bpw=m.fixed?4.85:q.bpw; return m.q4? m.q4*(bpw/4.85) : m.total*bpw/8*1.04;}
+function bytesPerToken(m,q){ if(m.active>=m.total) return weightsGB(m,q); const bpw=m.fixed?4.25:q.bpw; return m.active*bpw/8*1.15;}
+function kvGB(m,ctx,kvMul=1){return m.kv*(ctx/1024)/1024*kvMul}
+const isMoE=m=>m.active<m.total;
+const C=D.calib, BENCH=D.benchmarks||[];
+const chipOf=h=>h.chip||h.id;
+const median=a=>{const x=[...a].sort((p,q)=>p-q),n=x.length;return n?(n%2?x[(n-1)/2]:(x[n/2-1]+x[n/2])/2):null};
+/* per-chip efficiency from calibration rows (model: null) */
+function calibChip(chip){
+  const h=HW.find(x=>chipOf(x)===chip); if(!h) return null;
+  const es=BENCH.filter(b=>b.sys===chip&&!b.model&&!b.spec&&b.bytes)
+    .map(b=>b.bytes/(h.bw*(1/b.tg-C.denseOvhMs/1000))).filter(e=>e>0.2&&e<1.1);
+  return es.length?{eff:median(es),n:es.length}:null;
+}
+const EFF={};
+function buildEff(){
+  for(const h of HW){
+    const c=chipOf(h); if(EFF[c]) continue;
+    let r=calibChip(c);
+    if(r){EFF[c]={eff:r.eff,how:`calibrated from ${r.n} measured result${r.n>1?"s":""}`};continue}
+    const fb=C.chipFallback[c]; const r2=fb&&calibChip(fb);
+    if(r2){EFF[c]={eff:r2.eff,how:`borrowed from ${HW.find(x=>chipOf(x)===fb).name} measurements`};continue}
+    const fam=h.kind==="cpu"?"x86":h.kind==="apu"?"apu":h.vendor==="apple"?(/Ultra/.test(h.name)?"appleUltra":"apple"):h.vendor;
+    EFF[c]={eff:C.fallbackEff[fam]??0.7,how:"family default (no measurements yet)"};
+  }
+}
+function hwEffInfo(h){ if(!EFF[chipOf(h)]) buildEff(); return EFF[chipOf(h)]; }
+function hwEff(h){ return hwEffInfo(h).eff; }
+const ovhS=m=>(m.ovh ?? (isMoE(m)?C.moeOvhMs:C.denseOvhMs))/1000;
+/* measured rows for a model on a system's chip */
+function measured(m,h,{maxCtx=8192,all=false}={}){
+  const rows=BENCH.filter(b=>b.model===m.id&&b.sys===chipOf(h));
+  return all?rows:rows.filter(b=>!b.spec&&b.ctx<=maxCtx);
+}
+function usable(h,mem){
+  if(h.kind==="gpu") return mem-1;
+  if(h.kind==="cpu") return mem-8;
+  if(h.id==="strix") return Math.min(96,mem*.75);
+  if(h.kind==="apu") return mem-8;
+  return mem>=36? mem*.75 : mem*.67;
+}
+/* extraGB: other things held in memory (second model, extra KV for more users) */
+function estimate(m,h,mem,q,ctx,{kvMul=1,extraGB=0,allowOffload=true,fill}={}){
+  const w=weightsGB(m,q), kv=kvGB(m,ctx,kvMul), ov=.6, need=w+kv+ov+extraGB;
+  const avail=usable(h,mem), bpt=bytesPerToken(m,q), bw=bwFor(h,mem);
+  const kvRead=kvGB(m,Math.min(fill??4096,ctx),kvMul), o=ovhS(m);
+  const eff=hwEff(h)*effMul, notes=[];
+  const tpsFull=1/((bpt+kvRead)/(bw*eff)+o);
+  const base={need,avail,w,kv,bpt,bw,eff,kvRead,notes};
+  if(need<=avail) return {...base,status:"fit",tps:tpsFull};
+  if(h.kind==="unified"||h.kind==="apu"){
+    const hard = mem - Math.max(3.5, mem*.12);
+    if(need<=hard){
+      notes.push(h.vendor==="apple"?"Only fits if you raise the macOS GPU memory limit (sudo sysctl iogpu.wired_limit_mb=…), which leaves little for other apps.":"Only fits if you assign more memory to the GPU than the default.");
+      return {...base,avail:hard,status:"tight",tps:tpsFull};
+    }
+    return {...base,status:"no"};
+  }
+  if(h.kind==="gpu"&&allowOffload){
+    const sys=h.sys??64, sysBw=h.sysBw??80, onGpu=avail-kv-ov-extraGB;
+    if(onGpu>0){
+      const spill=w-onGpu;
+      if(spill<=sys-10){
+        const f=onGpu/w, t=(bpt*f+kvRead)/(bw*eff)+(bpt*(1-f))/(sysBw*.6*effMul)+o;
+        notes.push(`${fmt(spill)} GB of weights spill into system RAM (assumed ${sys} GB at ${sysBw} GB/s), which is what limits speed here. For MoE models, llama.cpp's --n-cpu-moe usually does better than this estimate.`);
+        return {...base,status:"offload",tps:1/t,gpuFrac:f};
+      }
+    }
+  }
+  return {...base,status:"no"};
+}
+const r1=t=>Math.round(t*10)/10; /* rate on the displayed value so colour and number agree */
+const band=r=>(!r||r.status==="no")?"no":r1(r.tps)>=40?"fast":r1(r.tps)>=15?"ok":r1(r.tps)>=6?"slow":"crawl";
+const BAND={fast:"Snappy",ok:"Comfortable",slow:"Usable but slow",crawl:"Painful",no:"Doesn't fit"};
+function suggestRuntime(h,r,m){
+  if(r.status==="no") return "—";
+  if(h.vendor==="apple") return "LM Studio (MLX models) or Ollama; mlx-lm for max speed";
+  if(r.status==="offload") return isMoE(m)?"llama.cpp with --n-cpu-moe (experts in RAM)":"llama.cpp or LM Studio with partial GPU offload";
+  if(h.kind==="cpu") return "llama.cpp (CPU) or Ollama";
+  if(h.id==="strix") return "llama.cpp (Vulkan/ROCm) or LM Studio";
+  if(h.vendor==="nvidia") return "Ollama or LM Studio for one user; vLLM for many";
+  return "llama.cpp or LM Studio";
+}
+
+/* ---------- shared selector helpers ---------- */
+const opts=(arr,val,lab,cur)=>arr.map(x=>`<option value="${val(x)}" ${val(x)==cur?"selected":""}>${lab(x)}</option>`).join("");
+const ctxLabel=c=>c>=1024?(c/1024)+"K":c;
+function fillQuant(el,cur="Q4_K_M"){el.innerHTML=opts(QUANTS,q=>q.id,q=>q.label,cur)}
+function fillCtx(el,cur=32768){el.innerHTML=opts(CTXS,c=>c,ctxLabel,cur)}
+function fillModels(el,cur){el.innerHTML=opts(MODELS,m=>m.id,m=>m.name,cur)}
+function fillHw(el,cur){
+  const groups=[...new Set(HW.map(h=>h.group||"Custom"))];
+  el.innerHTML=groups.map(g=>`<optgroup label="${g}">${HW.filter(h=>(h.group||"Custom")===g).map(h=>`<option value="${h.id}" ${h.id===cur?"selected":""}>${esc(h.name)}</option>`).join("")}</optgroup>`).join("");
+}
+function fillMem(el,h,cur){el.innerHTML=h.mem.map(g=>`<option ${g==(cur??memFor(h))?"selected":""}>${g}</option>`).join("")}
+
+/* ---------- COMPARE ---------- */
+function renderPick(){
+  const groups=[...new Set(HW.map(h=>h.group||"Custom"))];
+  $("#pick").innerHTML=groups.map(g=>`<div class="pick-group"><h4>${g}</h4><div class="chips">${
+    HW.filter(h=>(h.group||"Custom")===g).map(h=>{
+      const on=sel.includes(h.id);
+      const ms=h.mem.length>1?`<select data-mem="${h.id}" aria-label="${h.name} memory">${h.mem.map(x=>`<option ${x===memFor(h)?"selected":""}>${x}</option>`).join("")}</select> GB`:"";
+      return `<label class="chip ${on?"on":""}"><input type="checkbox" data-hw="${h.id}" ${on?"checked":""}> ${esc(h.name)} ${ms} ${h.id===baseline?'<span class="base">baseline</span>':""}</label>`;
+    }).join("")}</div></div>`).join("");
+}
+function renderMatrix(){
+  const q=QUANTS.find(x=>x.id===$("#quant").value), ctx=+$("#ctx").value, f=$("#mfilter").value, mode=$("#cellMode").value;
+  const cols=[baseline,...sel.filter(id=>id!==baseline)].map(hwById).filter(Boolean);
+  const bh=hwById(baseline);
+  const ms=MODELS.filter(m=>f==="all"||(f==="dense"&&!isMoE(m))||(f==="moe"&&isMoE(m))||(f==="small"&&weightsGB(m,QUANTS[1])<=20));
+  let html=`<thead><tr><th>Model<span class="sub">size at ${q.id}</span></th>${cols.map(h=>`<th class="${h.id===baseline?"isbase":""}">${esc(h.name)}<span class="sub">${memFor(h)} GB · ${bwFor(h,memFor(h))} GB/s${h.id===baseline?" · baseline":""}</span></th>`).join("")}</tr></thead><tbody>`;
+  const useMeas = q.id==="Q4_K_M";
+  const val=(m,h)=>{const r=estimate(m,h,memFor(h),q,ctx); if(r.status==="no"||!useMeas) return {...r,meas:null};
+    const rows=measured(m,h); if(!rows.length) return {...r,meas:null};
+    return {...r,meas:rows,tps:median(rows.map(b=>b.tg)),est:r.tps};};
+  for(const m of ms){
+    const br=val(m,bh);
+    html+=`<tr><th>${m.name}<span class="sub">${isMoE(m)?`${m.total}B MoE · ${m.active}B active`:`${m.total}B dense`} · ${fmt(weightsGB(m,q))} GB</span></th>`;
+    for(const h of cols){
+      const r=val(m,h), b=band(r);
+      let txt="—";
+      if(r.status!=="no"){
+        const mark=(r.meas?" ✓":"")+(r.status==="offload"?" ↯":"")+(r.status==="tight"?" *":"");
+        let rel="";
+        if(h.id!==baseline) rel = br.status==="no" ? "runs; baseline can't" : `${(r.tps/br.tps).toFixed(1)}× baseline`;
+        else rel = "baseline";
+        txt = mode==="rel" ? `${h.id===baseline?fmt(r.tps)+mark:rel.replace(" baseline","")}<small>${h.id===baseline?"tok/s":"vs baseline"}</small>`
+            : mode==="tps" ? `${fmt(r.tps)}${mark}<small>tok/s</small>`
+            : `${fmt(r.tps)}${mark}<small>tok/s · ${rel}</small>`;
+      }
+      const tip=r.meas?`Measured: median of ${r.meas.length} result${r.meas.length>1?"s":""} (estimate ${fmt(r.est)} tok/s)`:BAND[b];
+      html+=`<td class="cell s-${b}${r.meas?" meas":""}" data-m="${m.id}" data-h="${h.id}" title="${tip}">${txt}</td>`;
+    }
+    html+="</tr>";
+  }
+  $("#mtx").innerHTML=html+"</tbody>";
+  renderCompareChart();
+}
+
+/* ---------- DETAIL ---------- */
+function renderDetail(){
+  const m=mById($("#dModel").value), h=hwById($("#dHw").value), mem=+$("#dMem").value;
+  const q=QUANTS.find(x=>x.id===$("#dQuant").value), ctx=+$("#dCtx").value, kvMul=+$("#dKv").value, fill=+$("#dFill").value;
+  const r=estimate(m,h,mem,q,ctx,{kvMul,fill}), b=band(r);
+  const bh=hwById(baseline), br=estimate(m,bh,memFor(bh),q,ctx,{kvMul,fill});
+  const mrows=measured(m,h,{all:true}), mShort=measured(m,h);
+  const eInfo=hwEffInfo(h);
+  const scale=Math.max(r.need,r.avail,mem)*1.05, pct=v=>(v/scale*100).toFixed(1)+"%";
+  const qRows=QUANTS.map(qq=>{const x=estimate(m,h,mem,qq,ctx,{kvMul}),bb=band(x);return `<tr><td>${qq.id}</td><td>${fmt(weightsGB(m,qq))} GB</td><td class="s-${bb}"><span class="pill">${x.status==="no"?"no fit":fmt(x.tps)+" tok/s"}</span></td></tr>`}).join("");
+  const cRows=[4096,16384,32768,65536,131072].map(c=>{const x=estimate(m,h,mem,q,c,{kvMul,fill:c}),bb=band(x);return `<tr><td>${ctxLabel(c)}</td><td>${fmt(kvGB(m,c,kvMul))} GB</td><td class="s-${bb}"><span class="pill">${x.status==="no"?"no fit":fmt(x.tps)+" tok/s"}</span></td></tr>`}).join("");
+  const vsBase = h.id===baseline ? "This is the baseline." : br.status==="no" ? `The baseline (${esc(bh.name)}) can't run this at all.` : r.status==="no" ? "" : `${(r.tps/br.tps).toFixed(1)}× the baseline (${esc(bh.name)}: ${fmt(br.tps)} tok/s).`;
+  $("#dOut").innerHTML=`
+  <div class="card s-${b}">
+    <h3>Verdict</h3>
+    <span class="pill">${BAND[b]}${r.status==="offload"?" · offloaded":""}${r.status==="tight"?" · tight fit":""}</span>
+    ${r.status==="no"?`<div class="big" style="color:var(--aether-error);margin-top:8px">Won't fit</div><p class="muted">Needs about ${fmt(r.need)} GB; this machine can give the model about ${fmt(r.avail)} GB. Try a smaller quant, shorter context, or a MoE model.</p>`
+     :(mShort.length&&q.id==="Q4_K_M")
+       ?`<div class="big" style="margin-top:8px">${fmt(median(mShort.map(x=>x.tg)))} <span class="muted" style="font-size:16px">tok/s measured ✓</span></div><p class="muted">Median of ${mShort.length} user result${mShort.length>1?"s":""} (listed below). The calibrated estimate is ${fmt(r.tps)} tok/s. ${vsBase}</p>`
+       :`<div class="big" style="margin-top:8px">${fmt(r.tps)} <span class="muted" style="font-size:16px">tok/s estimated</span></div><p class="muted">Likely ${fmt(r.tps*.8)}–${fmt(r.tps*1.2)} tok/s · about ${Math.round(r.tps*.75*60)} words/min. ${vsBase}</p>`}
+    ${r.notes.map(n=>`<div class="callout">${n}</div>`).join("")}
+    <div class="kv" style="margin-top:10px">
+      <span>Suggested software</span><span>${suggestRuntime(h,r,m)}</span>
+      ${(()=>{const a=timing(m,h,mem,q,2000,1000,{ctx}),b=timing(m,h,mem,q,32000,1000,{ctx});
+        return `<span>First response</span><span>${a.ttft==null?(a.noPP?"no prompt-speed data for this chip":"—"):`${secs(a.ttft)} for a 2K-token prompt`}${b.ttft!=null?` · ${secs(b.ttft)} for a 32K-token document`:""}</span>`+
+        (a.total!=null?`<span>Full 1,000-token answer</span><span>${secs(a.total)} after a 2K prompt${b.total!=null?` · ${secs(b.total)} after a 32K document`:""}</span>`:"")})()}
+      <span>Estimated price</span><span>${priceText(h,mem)}</span>
+      ${(()=>{const p=priceOf(h,mem),spd=(mShort.length&&q.id==="Q4_K_M")?median(mShort.map(x=>x.tg)):r.tps,en=energy(h,r.status==="no"?null:spd);
+        return (p&&p.usd&&r.status!=="no"?`<span>Cost per tok/s</span><span>${money(p.usd/spd)} (${fmt(spd/p.usd*1000)} tok/s per $1,000)</span>`:"")+
+        (en?`<span>Electricity</span><span>~${en.w} W while generating · ~${money(en.month)}/month at ${costCfg.hours} h/day${en.perM?` · ~$${en.perM.toFixed(2)} per million tokens`:""}</span>`:"")})()}
+      <span>Model</span><span>${isMoE(m)?`MoE: ${m.total}B total, ${m.active}B active`:`Dense: ${m.total}B`}</span>
+      <span>Read per token</span><span>${fmt(r.bpt,2)} GB</span>
+      <span>Bandwidth used</span><span>${r.bw} GB/s × ${r.eff.toFixed(2)} (${eInfo.how})</span>
+      <span>Context read per token</span><span>${fmt(r.kvRead,2)} GB at ${ctxLabel(Math.min(fill,ctx))} filled</span>
+      ${m.note?`<span>Model note</span><span>${m.note}</span>`:""}${h.note?`<span>System note</span><span>${h.note}</span>`:""}
+    </div>
+  </div>
+  <div class="card">
+    <h3>Memory</h3>
+    <div class="bar" role="img" aria-label="Memory use">
+      <div style="left:0;width:${pct(r.w)};background:var(--app-accent)"></div>
+      <div style="left:${pct(r.w)};width:${pct(r.kv)};background:var(--aether-info)"></div>
+      <div style="left:${pct(r.w+r.kv)};width:${pct(.6)};background:var(--aether-muted)"></div>
+      <div class="cap" style="left:${pct(r.avail)}"></div>
+    </div>
+    <div class="legend" style="margin:6px 0 12px">
+      <span><i style="background:var(--app-accent)"></i>Weights ${fmt(r.w)} GB</span>
+      <span><i style="background:var(--aether-info)"></i>Context (KV) ${fmt(r.kv)} GB</span>
+      <span><i style="background:var(--aether-muted)"></i>Runtime ~0.6 GB</span>
+      <span>| line = usable ${fmt(r.avail)} of ${mem} GB</span>
+    </div>
+    <h3>Other quantizations</h3>
+    <table class="plain"><thead><tr><th>Quant</th><th>Weights</th><th>Speed</th></tr></thead><tbody>${qRows}</tbody></table>
+  </div>
+  <div class="card" style="grid-column:1/-1"><div class="chart-head"><div><h3>Speed as the conversation grows</h3><div class="note">Each token also reads everything said so far, so long chats slow down. ${hwById(baseline).id!==h.id?"Baseline shown for comparison.":""}</div></div>
+    <div class="key"><span><i style="background:var(--c1)"></i>${esc(h.name)}</span>${hwById(baseline).id!==h.id?`<span><i style="background:var(--c2)"></i>${esc(hwById(baseline).name)} (baseline)</span>`:""}</div></div>
+    <div class="chart" id="ctxChart"></div></div>
+  <div class="card" style="grid-column:1/-1"><div class="chart-head"><div><h3>Time to first word as prompts get longer</h3><div class="note">Reading the prompt is compute-bound, so this is where NVIDIA GPUs and M5-generation Macs are far ahead of older chips. Log scale: each step up is 10× longer.</div></div>
+    <div class="key"><span><i style="background:var(--c1)"></i>${esc(h.name)}</span>${hwById(baseline).id!==h.id?`<span><i style="background:var(--c2)"></i>${esc(hwById(baseline).name)} (baseline)</span>`:""}</div></div>
+    <div class="chart" id="ttftChart"></div></div>
+  <div class="card"><h3>Context length</h3>
+    <table class="plain"><thead><tr><th>Context</th><th>KV cache</th><th>Speed</th></tr></thead><tbody>${cRows}</tbody></table>
+    <p class="note">Speeds here assume the context is full, so you can see the slowdown. KV size is a rough per-model estimate (±50%).</p></div>
+  <div class="card" style="grid-column:1/-1"><h3>Measured by users on ${HW.filter(x=>chipOf(x)===chipOf(h)).map(x=>esc(x.name)).join(" / ")}</h3>
+    ${mrows.length?`<table class="plain"><thead><tr><th>Measured</th><th>Estimate here*</th><th>Quant</th><th>Software</th><th>Context</th><th>Date</th><th>Source</th></tr></thead><tbody>${
+      mrows.map(x=>{const e=estimate(m,h,Math.max(...h.mem),QUANTS[1],Math.max(x.ctx,4096),{fill:x.ctx});return `<tr><td><b>${x.tg} tok/s</b>${x.spec?' <span class="tag">speculative decoding</span>':""}</td><td>${e.status==="no"?"—":fmt(e.tps)}</td><td>${x.quant}</td><td>${x.rt}</td><td>${ctxLabel(x.ctx)}</td><td>${x.date}</td><td class="note" style="white-space:normal">${srcLink(x.src)}${x.via?" · "+x.via:""}</td></tr>`}).join("")}</tbody></table>
+      <p class="note">*Estimate at Q4_K_M, the largest memory option and the same context as the measurement. Quant and settings differ between sources, so expect some spread.</p>`
+     :`<p class="muted" style="margin:0">No published measurements yet for ${m.name} on this chip. The estimate uses this chip's calibrated efficiency (${eInfo.how}).</p>`}
+  </div>`;
+
+  renderTtftChart(m,h,mem,q);
+  renderCtxChart(m,h,mem,q,ctx,kvMul);}
+
+/* ---------- MULTI ---------- */
+function rtAvailable(rt,h){
+  if(rt.where==="apple") return h.vendor==="apple";
+  if(rt.where==="gpuOnly") return h.kind==="gpu" && h.vendor!=="apple";
+  return true;
+}
+function renderMulti(){
+  const m=mById($("#uModel").value), h=hwById($("#uHw").value), mem=+$("#uMem").value;
+  const q=QUANTS.find(x=>x.id===$("#uQuant").value), ctx=+$("#uCtx").value, N=+$("#uN").value;
+  const rt=D.runtimesConcurrency.find(x=>x.id===$("#uRt").value);
+  const m2=$("#uModel2").value?mById($("#uModel2").value):null;
+  $("#uNv").textContent=N;
+  const m2GB = m2? weightsGB(m2,q)+kvGB(m2,8192)+.4 : 0;
+  const sequential = rt.a===0;
+  const kvSlots = sequential?1:N;              // queued servers keep one active context
+  const extra = kvGB(m,ctx)*(kvSlots-1) + m2GB;
+  const ok = rtAvailable(rt,h);
+  const r = estimate(m,h,mem,q,ctx,{extraGB:extra, allowOffload: rt.id!=="vllm", fill:ctx/2});
+  const a = rt.a*(isMoE(m)?.8:1);
+  const scaleF = n=> sequential?1:Math.min(n, Math.pow(n,a));
+  const replyTok=400;
+  const rows=[1,2,4,8,16,32].map(n=>{
+    const kvs=sequential?1:n, e=kvGB(m,ctx)*(kvs-1)+m2GB;
+    const x=estimate(m,h,mem,q,ctx,{extraGB:e,allowOffload:rt.id!=="vllm",fill:ctx/2});
+    if(x.status==="no"||!ok) return `<tr><td>${n}</td><td colspan="3" class="muted">${!ok?"not available on this system":"doesn't fit"}</td></tr>`;
+    const agg=x.tps*scaleF(n), per=sequential? x.tps : agg/n;
+    const wait= sequential? (n-1)*replyTok/x.tps : 0;
+    return `<tr><td>${n}</td><td>${fmt(agg)}</td><td class="s-${band({status:"fit",tps:per})}"><span class="pill">${fmt(per)}</span></td><td>${sequential?(n>1?`up to ${fmt(wait,0)} s queued`:"—"):`${fmt(replyTok/per,0)} s`}</td></tr>`;
+  }).join("");
+  let verdict="";
+  if(!ok) verdict=`<div class="callout bad">${rt.name} doesn't run on ${esc(h.name)}. ${rt.where==="apple"?"It's Apple Silicon only.":"It needs a discrete NVIDIA/AMD GPU on Linux."}</div>`;
+  else if(r.status==="no") verdict=`<div class="callout bad">Doesn't fit: ${N} × ${ctxLabel(ctx)} contexts${m2?` plus ${m2.name}`:""} need about ${fmt(r.need)} GB; about ${fmt(r.avail)} GB is usable.${rt.id==="vllm"?" vLLM can't spill into system RAM.":""} Try fewer parallel slots, shorter context, KV quantization, or a bigger machine.</div>`;
+  const agg = ok&&r.status!=="no" ? r.tps*scaleF(N) : 0;
+  const per = sequential? (r.tps||0) : agg/N;
+  $("#uOut").innerHTML=`
+   <div class="card">
+     <h3>${N} concurrent ${N===1?"user/agent":"users/agents"} on ${esc(h.name)}</h3>
+     ${verdict}
+     ${ok&&r.status!=="no"?`
+       <div class="kv">
+         <span>Each user/agent sees</span><span><b>${fmt(per)} tok/s</b> ${sequential&&N>1?"(once their turn comes)":""}</span>
+         <span>Total output</span><span>${fmt(agg)} tok/s across everyone</span>
+         ${sequential&&N>1?`<span>Worst-case wait</span><span>about ${fmt((N-1)*replyTok/r.tps,0)} s before the last request starts (${replyTok}-token replies)</span>`:""}
+         <span>Memory needed</span><span>${fmt(r.need)} GB of ${fmt(r.avail)} GB usable${r.status==="tight"?" (raise GPU memory limit)":""}${r.status==="offload"?" (spilling to RAM)":""}</span>
+         <span>Of which context</span><span>${fmt(kvGB(m,ctx)*kvSlots)} GB (${kvSlots} × ${ctxLabel(ctx)})</span>
+         ${m2?`<span>Helper model</span><span>${m2.name}: ${fmt(m2GB)} GB</span>`:""}
+       </div>`:""}
+     ${r.notes.map(n=>`<div class="callout">${n}</div>`).join("")}
+     <p class="note" style="margin-top:10px">${rt.note} ${rt.assumed?"<b>Scaling is assumed, not measured.</b>":""} ${srcLink(rt.src)}</p>
+   </div>
+   <div class="card" style="grid-column:1/-1"><div class="chart-head"><div><h3>What each person gets as more join</h3><div class="note">${sequential?"Queued: one answer streams at a time, so the average per person falls fast.":"Batched: total output climbs while each person's share shrinks."} The lines stop where it no longer fits in memory. Hover for exact numbers.</div></div>
+     <div class="key"><span><i style="background:var(--c1)"></i>Total tok/s</span><span><i style="background:var(--c2)"></i>Each user/agent</span></div></div>
+     <div class="chart" id="multiChart"></div></div>
+   <div class="card">
+     <h3>Scaling with more users</h3>
+     <table class="plain"><thead><tr><th>Users</th><th>Total tok/s</th><th>Each sees</th><th>${sequential?"Queue":"400-token reply"}</th></tr></thead><tbody>${rows}</tbody></table>
+     <p class="note">Batching servers give everyone a share of a bigger total; queuing servers give each person full speed but make others wait. Compute limits on smaller chips (like the M1) will cap batching sooner than shown.</p>
+   </div>`;
+
+  renderMultiChart(m,h,mem,q,ctx,rt,m2GB,ok);}
+
+/* ---------- REMOTE cards ---------- */
+function renderRemote(){
+  const cards=[
+    {t:"Tailscale (recommended)",b:"Free for personal use. Install on server and devices; each gets a private address and name. Nothing is exposed to the internet, and you can share one machine with family or teammates.",s:"tailscale"},
+    {t:"WireGuard VPN",b:"Same idea, self-managed. More setup (keys, router port for the VPN only), no third-party coordination service.",s:"wireguard"},
+    {t:"Cloudflare Tunnel / Twingate",b:"Reach a web UI from anywhere without installing a VPN on every device. Put authentication (Cloudflare Access, Open WebUI accounts) in front; never tunnel the raw model API openly.",s:"ollamaFaq"},
+    {t:"Home network only",b:"Simplest: set the server to listen on your LAN and use its local IP from other devices at home. Doesn't work away from home.",s:"remoteSec"},
+    {t:"Accounts for other people",b:"Open WebUI adds logins, an admin approval step for sign-ups, and per-group model access. Share the web UI, keep the model API private.",s:"owuiMulti"}
+  ];
+  $("#remoteCards").innerHTML=cards.map(c=>`<div class="card"><h3>${c.t}</h3><p style="margin:0 0 8px">${c.b}</p><span class="note">${srcLink(c.s)}</span></div>`).join("");
+}
+
+/* ---------- DATA tables ---------- */
+function renderData(){
+  const q4=QUANTS[1],q8=QUANTS[4];
+  $("#mtab").innerHTML=`<thead><tr><th>Model</th><th>Maker</th><th>Type</th><th>Total</th><th>Active</th><th>Q4</th><th>Q8</th><th>Context</th><th>License</th><th>Notes</th></tr></thead><tbody>`+
+   MODELS.map(m=>`<tr><th>${m.name}</th><td>${m.org}</td><td>${isMoE(m)?"MoE":"Dense"}</td><td>${m.total}B</td><td>${m.active}B</td><td>${fmt(weightsGB(m,q4))} GB${m.q4?"":" (calc)"}</td><td>${m.fixed?"—":fmt(weightsGB(m,q8))+" GB"}</td><td>${m.ctx}</td><td>${m.lic}</td><td class="note" style="white-space:normal;min-width:240px">${m.note||""} ${m.tags.map(t=>`<span class="tag">${t}</span>`).join("")} ${srcLink(m.src)}</td></tr>`).join("")+"</tbody>";
+  $("#htab").innerHTML=`<thead><tr><th>System</th><th>Group</th><th>Memory options</th><th>Bandwidth</th><th>Usable (selected)</th><th>Efficiency</th><th>Price (selected)</th><th>Power</th><th>Notes</th><th></th></tr></thead><tbody>`+
+   HW.map(h=>`<tr><th>${esc(h.name)}${h.current?' <span class="tag">sold new</span>':""}</th><td>${h.group||"Custom"}</td><td>${h.mem.join(" / ")} GB</td><td>${h.bwByMem?Object.entries(h.bwByMem).map(([k,v])=>`${v} (${k} GB) / `).join("")+h.bw:h.bw} GB/s</td><td>${fmt(usable(h,memFor(h)))} GB</td><td>${Math.round(hwEff(h)*100)}%<span class="sub note">${hwEffInfo(h).how}</span></td><td style="white-space:normal;min-width:150px">${priceText(h,memFor(h))}${h.priceSrc?` <span class="note">${srcLink(h.priceSrc)}</span>`:""}</td><td>${h.watts?"~"+h.watts+" W":"—"}<span class="sub note">${h.wattsSrc?srcLink(h.wattsSrc):"estimate"}</span></td><td class="note" style="white-space:normal;min-width:220px">${h.note||""} ${srcLink(h.src)}</td><td>${h.custom?`<button class="btn" data-del="${h.id}">Remove</button>`:""}</td></tr>`).join("")+"</tbody>";
+}
+function renderAcc(){
+  const rows=BENCH.filter(b=>b.model&&!b.spec).map(b=>{
+    const m=mById(b.model), h=HW.find(x=>chipOf(x)===b.sys);
+    const e=estimate(m,h,Math.max(...h.mem),QUANTS[1],Math.max(b.ctx,4096),{fill:b.ctx});
+    return {b,m,h,est:e.status==="no"?null:e.tps};
+  });
+  const errs=rows.filter(r=>r.est&&r.b.ctx<=8192).map(r=>Math.abs(r.est/r.b.tg-1));
+  $("#acc").innerHTML=`<thead><tr><th>Model</th><th>Chip</th><th>Measured</th><th>Estimate</th><th>Off by</th><th>Context</th><th>Source</th></tr></thead><tbody>`+
+    rows.map(r=>{const d=r.est?r.est/r.b.tg-1:null;return `<tr><td>${r.m.name}</td><td>${r.h.name.replace(/ \(.*$/,"")}</td><td>${r.b.tg}</td><td>${r.est?fmt(r.est):"—"}</td><td style="color:${d===null?"inherit":Math.abs(d)<=.2?"var(--aether-success)":Math.abs(d)<=.4?"var(--aether-warning)":"var(--aether-error)"}">${d===null?"—":(d>0?"+":"")+Math.round(d*100)+"%"}</td><td>${ctxLabel(r.b.ctx)}</td><td class="note">${srcLink(r.b.src)}</td></tr>`}).join("")+"</tbody>";
+  renderAccChart(rows);
+  const within=errs.filter(e=>e<=.2).length;
+  $("#accSum").textContent=`Short-context results (≤ 8K): median error ${Math.round(median(errs)*100)}%, with ${within} of ${errs.length} within ±20%. Long-context rows are the least reliable, because context-memory sizes are rough per-model figures. Several sources don't state the quant or runtime, which accounts for some of the spread.`;
+}
+function renderHow(){
+  $("#measNote").textContent=`${BENCH.length} measured results are loaded: ${BENCH.filter(b=>!b.model).length} for calibration and ${BENCH.filter(b=>b.model).length} for models in this app. Results using speculative decoding or MTP are shown but never compared, because they aren't like-for-like. No published results yet cover the M1 or M6 with models in this app.`;
+  $("#rtCards").innerHTML=D.runtimes.map(r=>`<div class="card"><h3>${r.name}</h3>${r.plat.map(p=>`<span class="tag">${p}</span>`).join("")}<p style="margin:8px 0">${r.body}</p><div class="note">Best for: ${r.best}</div></div>`).join("");
+  $("#srcList").innerHTML=Object.values(SRC).map(s=>`<li><a href="${s.u}" target="_blank" rel="noopener">${s.t}</a></li>`).join("");
+  $("#changelog").innerHTML=D.changelog.map(c=>`<li><b>${c.date}</b>: ${c.note}</li>`).join("");
+  $("#updated").textContent=`Data updated ${D.updated} · ${MODELS.length} models · ${D.systems.length} systems`;
+}
+
+
+/* ---------- first response (prefill) ---------- */
+function ppRefOf(h){const c=chipOf(h);const r=C.ppRef[c]||C.ppRef[C.chipFallback[c]];return r||null}
+function prefillTps(m,h,L){const r=ppRefOf(h);if(!r)return null;
+  return r.pp*6.74/m.active*(m.ppf??1)/(1+L/(2*(C.ppHalfCtx||32768)))}  /* average over the prompt; instantaneous rate halves at ppHalfCtx */
+/* time to first token (s) and full answer time for a prompt of L tokens and an answer of N tokens */
+function timing(m,h,mem,q,L,N,{ctx}={}){
+  const need=Math.max(ctx||0,L+N);
+  const r=estimate(m,h,mem,q,need,{fill:L+N/2});
+  if(r.status==="no") return {r,ttft:null,total:null};
+  let pp=prefillTps(m,h,L); if(pp==null) return {r,ttft:null,total:null,noPP:true};
+  if(r.status==="offload") pp*=Math.max(.15,r.gpuFrac||.5);   /* spilled weights slow prompt reading too */
+  const ttft=L/pp+0.15, gen=N/r.tps;
+  return {r,pp,ttft,total:ttft+gen,gen};
+}
+const secs=t=>t==null?"—":t<1?t.toFixed(2)+" s":t<10?t.toFixed(1)+" s":t<120?Math.round(t)+" s":(t/60).toFixed(1)+" min";
+
+/* ---------- cost ---------- */
+const CD=D.costDefaults||{basePC:1900,kwh:0.15,hours:4};
+const costRaw=store.get("cost",{})||{};
+let costCfg={basePC:num(costRaw.basePC,0,1e6,CD.basePC),kwh:num(costRaw.kwh,0,10,CD.kwh),hours:num(costRaw.hours,0,24,CD.hours)};
+const money=v=>v<10?"$"+v.toFixed(2):"$"+Math.round(v).toLocaleString("en-US");
+function priceOf(h,mem){
+  if(h.owned) return {owned:true};
+  if(h.price) {const p=h.price[String(mem)]; return p?{usd:p}:null;}
+  if(h.gpuPrice!=null) return {usd:h.gpuPrice+costCfg.basePC,gpu:h.gpuPrice,base:costCfg.basePC};
+  if(h.usd) return {usd:h.usd};
+  return null;
+}
+function energy(h,tps){ if(!h.watts) return null; const kw=h.watts/1000;
+  return {w:h.watts, month:kw*costCfg.hours*30*costCfg.kwh, perM: tps? kw/(tps*3600)*1e6*costCfg.kwh : null}; }
+function priceText(h,mem){const p=priceOf(h,mem); if(!p) return h.priceNote||"no current price"; if(p.owned) return "already owned";
+  return money(p.usd)+(p.gpu!=null?` (${p.gpu?money(p.gpu)+" card + ":""}${money(p.base)} base PC)`:"");}
+
+/* ---------- charts (plain SVG) ---------- */
+const NS="http://www.w3.org/2000/svg";
+const cssv=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const tip=document.getElementById("tip");
+function showTip(e,html){tip.innerHTML=html;tip.style.display="block";const r=tip.getBoundingClientRect();let x=e.clientX+14,y=e.clientY+14;if(x+r.width>innerWidth-8)x=e.clientX-r.width-14;if(y+r.height>innerHeight-8)y=e.clientY-r.height-14;tip.style.left=x+"px";tip.style.top=y+"px"}
+function hideTip(){tip.style.display="none"}
+function el(tag,attrs,parent){const n=document.createElementNS(NS,tag);for(const k in attrs){let v=attrs[k];if(typeof v==="string"&&v.startsWith("var("))v=cssv(v.slice(4,-1));n.setAttribute(k,v)}if(parent)parent.appendChild(n);return n}
+function txt(parent,x,y,t,attrs={}){const n=el("text",{x,y,...attrs},parent);n.textContent=t;return n}
+function niceMax(v){if(v<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(v))),m=v/p;return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p}
+function ticks(max,n=4){const step=niceMax(max/n);const out=[];for(let v=0;v<=max+1e-9;v+=step)out.push(+v.toFixed(6));return out}
+const tfmt=v=>v>=1000?(v/1000)+"K":(Math.round(v*10)/10).toString();
+/* rounded-end horizontal bar: square at baseline, 4px radius at data end */
+function hbarPath(x0,y,w,h){const r=Math.min(4,w/2,h/2);return `M${x0},${y}H${x0+w-r}Q${x0+w},${y} ${x0+w},${y+r}V${y+h-r}Q${x0+w},${y+h} ${x0+w-r},${y+h}H${x0}Z`}
+
+/* horizontal bars: rows [{label, value|null, valueText, strong, tip, empty, dim}] */
+function measureText(svg,t,cls){const n=txt(svg,0,-99,t,{class:cls||"ink"});const w=n.getComputedTextLength();n.remove();return w}
+function drawHBar(host,rows,{refs=[],unit="",max}={}){
+  host.innerHTML="";const W=host.clientWidth||600, narrow=W<560;
+  const svg=el("svg",{viewBox:`0 0 ${W} 10`,role:"img"},host);
+  const labMax=Math.max(...rows.map(r=>measureText(svg,r.label,r.strong?"strong":"ink")));
+  const labW=narrow?0:Math.min(labMax+18,W*.42), valW=70;
+  const rowH=narrow?42:30, bh=narrow?12:16;
+  const vmax=niceMax(Math.max(max||0,...rows.map(r=>r.value||0),...refs.map(r=>r.v))*1.02);
+  const x0=narrow?0:labW, x1=W-valW, X=v=>x0+(x1-x0)*v/vmax;
+  /* reference labels: stack on separate lines when close */
+  const refRows=[];refs.forEach((rf,k)=>{const x=X(rf.v);let line=0;while(refRows.some(o=>o.line===line&&Math.abs(o.x-x)<110))line++;refRows.push({...rf,x,line})});
+  const top=8+14*(Math.max(0,...refRows.map(r=>r.line))+1), bot=40, H=top+rows.length*rowH+bot;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("height",H);
+  for(const t of ticks(vmax)){el("line",{x1:X(t),x2:X(t),y1:top-4,y2:H-bot,class:"grid"},svg);txt(svg,X(t),H-bot+16,tfmt(t),{"text-anchor":t===0&&narrow?"start":"middle"})}
+  if(unit) txt(svg,W,H-2,unit,{"text-anchor":"end"});
+  rows.forEach((r,i)=>{
+    const y=top+i*rowH;
+    const hit=el("rect",{x:0,y,width:W,height:rowH,class:"hit"},svg);
+    const by=narrow?y+rowH-bh-6:y+(rowH-bh)/2, cy=by+bh/2;
+    const lab=narrow?txt(svg,0,y+13,r.label,{class:(r.strong?"strong":"ink")+" halo"}):txt(svg,x0-10,cy+4,r.label,{"text-anchor":"end",class:r.strong?"strong":"ink"});
+    const room=narrow?W-4:labW-14;
+    if(lab.getComputedTextLength()>room){let t=r.label;while(t.length>4&&lab.getComputedTextLength()>room){t=t.slice(0,-1);lab.textContent=t+"…"}}
+    if(r.value==null){txt(svg,x0+(narrow?0:6),cy+4,r.empty||"doesn't fit",{})}
+    else{
+      el("path",{d:hbarPath(x0,by,Math.max(1,X(r.value)-x0),bh),fill:r.color||"var(--cA)",opacity:r.dim?.45:1},svg);
+      txt(svg,X(r.value)+6,cy+4,r.valueText??tfmt(r.value),{class:"ink halo"});
+    }
+    if(r.tip){hit.addEventListener("mousemove",e=>showTip(e,r.tip));hit.addEventListener("mouseleave",hideTip)}
+  });
+  for(const rf of refRows){el("line",{x1:rf.x,x2:rf.x,y1:top-4,y2:H-bot,class:"ref"},svg);
+    const a=rf.x>W-110?"end":"start";txt(svg,rf.x+(a==="start"?4:-4),10+rf.line*14,`${rf.label} ${rf.fmt?rf.fmt(rf.v):tfmt(rf.v)}`,{"text-anchor":a})}
+  svg.querySelectorAll("text.halo").forEach(t=>svg.appendChild(t)); /* labels above reference lines */
+  svg.querySelectorAll("rect.hit").forEach(t=>svg.appendChild(t));  /* hover targets on top */
+}
+
+/* lines: series [{name,color,pts:[[x,y]...]}] ; xs = category positions (log-ish) */
+function drawLines(host,series,{xs,xfmt=tfmt,yUnit="",tipFmt,unit="tok/s",yLog=false,vfmt=tfmt,yTicks=null,tickFmt=null}={}){
+  host.innerHTML="";const W=host.clientWidth||600,H=240,l=tickFmt?58:46,t=14,b=30;
+  const probe=el("svg",{viewBox:"0 0 10 10"},host);
+  const r=Math.min(W*.4,Math.max(40,...series.filter(s=>s.pts.length).map(s=>measureText(probe,`${s.name} ${vfmt(s.pts[s.pts.length-1][1])}`)+16)));
+  probe.remove();
+  const all=series.flatMap(s=>s.pts.map(p=>p[1])); if(!all.length){host.innerHTML='<p class="note">Nothing to plot: it doesn\'t fit at these settings.</p>';return}
+  const ymax=niceMax(Math.max(...all)*1.08);
+  let lo=yLog?Math.pow(10,Math.floor(Math.log10(Math.min(...all)))):0, hi=yLog?Math.pow(10,Math.ceil(Math.log10(Math.max(...all)))):ymax;
+  if(yLog&&yTicks){const inr=yTicks.filter(v=>v>=Math.min(...all)/1.01&&v<=Math.max(...all)*1.01);
+    lo=Math.max(...yTicks.filter(v=>v<=Math.min(...all)),yTicks[0]); hi=Math.min(...yTicks.filter(v=>v>=Math.max(...all)),yTicks[yTicks.length-1]);}
+  const X=i=>l+(W-l-r)*(xs.length>1?i/(xs.length-1):.5), Y=v=>yLog?t+(H-t-b)*(1-(Math.log10(v)-Math.log10(lo))/(Math.log10(hi)-Math.log10(lo))):t+(H-t-b)*(1-v/ymax);
+  const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,height:H,role:"img"},host);
+  const yt=yLog?(yTicks?yTicks.filter(v=>v>=lo&&v<=hi):(()=>{const a=[];for(let d=lo;d<=hi*1.0001;d*=10)a.push(d);return a})()):ticks(ymax);
+  for(const v of yt){el("line",{x1:l,x2:W-r,y1:Y(v),y2:Y(v),class:"grid"},svg);txt(svg,l-8,Y(v)+4,(tickFmt||vfmt)(v),{"text-anchor":"end"})}
+  xs.forEach((x,i)=>txt(svg,X(i),H-b+18,xfmt(x),{"text-anchor":"middle"}));
+  if(yUnit) txt(svg,l,t-2,yUnit,{});
+  const ends=[];
+  for(const s of series){
+    const pts=s.pts.map(([x,y])=>[X(xs.indexOf(x)),Y(y)]).filter(p=>p[0]>=0);
+    if(!pts.length) continue;
+    el("path",{d:"M"+pts.map(p=>p.join(",")).join("L"),fill:"none",stroke:s.color,"stroke-width":2,"stroke-linejoin":"round","stroke-linecap":"round"},svg);
+    const lp=pts[pts.length-1]; el("circle",{cx:lp[0],cy:lp[1],r:4,fill:s.color,stroke:cssv("--aether-surface"),"stroke-width":2},svg);
+    ends.push({y:lp[1],x:lp[0],name:s.name,val:s.pts[s.pts.length-1][1]});
+  }
+  ends.sort((a,b)=>a.y-b.y); for(let i=1;i<ends.length;i++) if(ends[i].y-ends[i-1].y<14) ends[i].y=ends[i-1].y+14;
+  for(const e of ends){txt(svg,e.x+8,e.y+4,`${e.name} ${vfmt(e.val)}`,{class:"ink"})}
+  /* crosshair */
+  const cross=el("line",{y1:t,y2:H-b,class:"grid",style:"opacity:0"},svg);
+  const ov=el("rect",{x:l,y:t,width:W-l-r,height:H-t-b,class:"hit",style:"fill:transparent"},svg);
+  ov.addEventListener("mousemove",e=>{const bb=svg.getBoundingClientRect(),mx=(e.clientX-bb.left)*W/bb.width;let i=Math.round((mx-l)/(W-l-r)*(xs.length-1));i=Math.max(0,Math.min(xs.length-1,i));
+    cross.setAttribute("x1",X(i));cross.setAttribute("x2",X(i));cross.style.opacity=1;
+    const rows=series.map(s=>{const p=s.pts.find(q=>q[0]===xs[i]);return p?`<div><span style="display:inline-block;width:10px;height:3px;background:${s.color};vertical-align:middle;margin-right:6px"></span>${esc(s.name)}: <b>${vfmt(p[1])}</b> ${unit}</div>`:""}).join("");
+    showTip(e,`<b>${tipFmt?tipFmt(xs[i]):xfmt(xs[i])}</b>${rows||"<div>doesn't fit</div>"}`)});
+  ov.addEventListener("mouseleave",()=>{cross.style.opacity=0;hideTip()});
+}
+
+/* log-log scatter with y=x reference and ±20% band */
+function drawScatter(host,pts){
+  host.innerHTML="";const W=host.clientWidth||600,H=300,l=46,r=16,t=12,b=34;
+  const vals=pts.flatMap(p=>[p.x,p.y]);const lo=Math.pow(10,Math.floor(Math.log10(Math.min(...vals)))),hi=Math.pow(10,Math.ceil(Math.log10(Math.max(...vals))));
+  const L=v=>Math.log10(v), X=v=>l+(W-l-r)*(L(v)-L(lo))/(L(hi)-L(lo)), Y=v=>t+(H-t-b)*(1-(L(v)-L(lo))/(L(hi)-L(lo)));
+  const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,height:H,role:"img"},host);
+  const tk=[];for(let d=lo;d<=hi;d*=10)for(const m of[1,2,5])if(d*m>=lo&&d*m<=hi)tk.push(d*m);
+  for(const v of tk){el("line",{x1:X(v),x2:X(v),y1:t,y2:H-b,class:"grid"},svg);el("line",{x1:l,x2:W-r,y1:Y(v),y2:Y(v),class:"grid"},svg);txt(svg,X(v),H-b+16,tfmt(v),{"text-anchor":"middle"});txt(svg,l-8,Y(v)+4,tfmt(v),{"text-anchor":"end"})}
+  el("path",{d:`M${X(lo)},${Y(lo*1.2)}L${X(hi/1.2)},${Y(hi)}L${X(hi)},${Y(hi)}L${X(hi)},${Y(hi/1.2)}L${X(lo*1.2)},${Y(lo)}L${X(lo)},${Y(lo)}Z`,fill:"var(--cA)",opacity:.1},svg);
+  el("line",{x1:X(lo),y1:Y(lo),x2:X(hi),y2:Y(hi),class:"ref"},svg);
+  txt(svg,W-r,H-4,"measured tok/s →",{"text-anchor":"end"});txt(svg,l,t-2,"↑ estimated tok/s",{});
+  for(const p of pts){
+    const c=el("circle",{cx:X(p.x),cy:Y(p.y),r:4.5,fill:p.hollow?cssv("--aether-surface"):"var(--cA)",stroke:p.hollow?"var(--cA)":cssv("--aether-surface"),"stroke-width":2},svg);
+    const hit=el("circle",{cx:X(p.x),cy:Y(p.y),r:10,class:"hit",style:"fill:transparent"},svg);
+    hit.addEventListener("mousemove",e=>showTip(e,p.tip));hit.addEventListener("mouseleave",hideTip);
+  }
+}
+
+/* ---------- chart renderers ---------- */
+const SPEED_KEY=`<span class="s-fast"><i></i>Snappy ≥ 40 tok/s</span><span class="s-ok"><i></i>Comfortable 15–40</span><span class="s-slow"><i></i>Usable but slow 6–15</span><span class="s-crawl"><i></i>Painful &lt; 6</span>`;
+const BAND_COL={fast:"var(--aether-success)",ok:"var(--aether-info)",slow:"var(--aether-warning)",crawl:"var(--aether-error)"};
+const bandOf=t=>t==null?"no":r1(t)>=40?"fast":r1(t)>=15?"ok":r1(t)>=6?"slow":"crawl";
+function renderCompareChart(){
+  const m=mById($("#cModel").value), mode=$("#cMode").value;
+  const q=QUANTS.find(x=>x.id===$("#quant").value), ctx=+$("#ctx").value;
+  const hs=[baseline,...sel.filter(id=>id!==baseline)].map(hwById).filter(Boolean);
+  const bh=hwById(baseline);
+  const val=h=>{const r=estimate(m,h,memFor(h),q,ctx); if(r.status==="no") return {r,v:null};
+    const rows=q.id==="Q4_K_M"?measured(m,h):[]; return {r,v:rows.length?median(rows.map(b=>b.tg)):r.tps,meas:rows.length};};
+  const bv=val(bh);
+  if(mode==="mem"){
+    const need=estimate(m,bh,memFor(bh),q,ctx).need;
+    const rows=hs.map(h=>{const a=usable(h,memFor(h)),fits=a>=need;return {label:`${h.name} · ${memFor(h)} GB`,strong:h.id===baseline,value:a,valueText:fmt(a)+" GB",dim:!fits,
+      tip:`<b>${esc(h.name)}</b> (${memFor(h)} GB)<br>Usable for the model: <b>${fmt(a)} GB</b><br>${m.name} needs about ${fmt(need)} GB at ${q.id}, ${ctxLabel(ctx)} context<br>${fits?"Fits":"Doesn't fit by default"}`}}).sort((a,b)=>b.value-a.value);
+    $("#cKey").style.display="none";
+    $("#cTitle").textContent=`${m.name}: does it fit?`;
+    $("#cSub").textContent=`Memory each machine can give the model. Faded bars fall short of the dashed line (what ${m.name} needs at ${q.id} with ${ctxLabel(ctx)} context).`;
+    drawHBar($("#cChart"),rows,{refs:[{v:need,label:"needs",fmt:v=>fmt(v)+" GB"}],unit:"GB usable"});return;
+  }
+  document.querySelectorAll(".tcontrol").forEach(e=>e.style.display=(mode==="ttft"||mode==="total")?"":"none");
+  if(mode==="ttft"||mode==="total"){
+    const L=+$("#cPrompt").value, N=+$("#cOut").value;
+    const th= mode==="ttft"?[1,5,20]:[10,30,90];
+    const bandT=t=>t==null?"no":t<=th[0]?"fast":t<=th[1]?"ok":t<=th[2]?"slow":"crawl";
+    const rows=hs.map(h=>{const t=timing(m,h,memFor(h),q,L,N,{ctx});const v=mode==="ttft"?t.ttft:t.total;const bd=bandT(v);
+      return {label:h.name,strong:h.id===baseline,value:v,valueText:v==null?"":secs(v)+(t.r.status==="offload"?" ↯":"")+(t.r.status==="tight"?" *":""),color:BAND_COL[bd],
+        empty:t.noPP?"no prompt-speed data":"doesn't fit",
+        tip:`<b>${esc(h.name)}</b> · ${memFor(h)} GB<br>${t.ttft==null?(t.noPP?"No measured prompt speed for this chip":"Doesn't fit with this prompt + answer"):`Reads the ${L.toLocaleString()}-token prompt at ~${fmt(t.pp)} tok/s → first word after <b>${secs(t.ttft)}</b><br>Then writes ${N.toLocaleString()} tokens at ${fmt(t.r.tps)} tok/s → ${secs(t.gen)}<br>Full answer: <b>${secs(t.total)}</b>`}`};
+    }).sort((a,b)=>(a.value??1e12)-(b.value??1e12));
+    $("#cKey").innerHTML= mode==="ttft"
+      ?`<span class="s-fast"><i></i>Instant ≤ 1 s</span><span class="s-ok"><i></i>Quick 1–5 s</span><span class="s-slow"><i></i>Noticeable wait 5–20 s</span><span class="s-crawl"><i></i>Long wait &gt; 20 s</span>`
+      :`<span class="s-fast"><i></i>≤ 10 s</span><span class="s-ok"><i></i>10–30 s</span><span class="s-slow"><i></i>30–90 s</span><span class="s-crawl"><i></i>&gt; 90 s</span>`;
+    $("#cKey").style.display="";
+    $("#cTitle").textContent= mode==="ttft"?`${m.name}: time to first response`:`${m.name}: full answer time`;
+    $("#cSub").textContent= mode==="ttft"
+      ?`How long before the first word appears for a ${L.toLocaleString()}-token prompt, shortest first. This is set by compute (prompt reading), not memory bandwidth, so GPUs and M5-generation chips pull far ahead.`
+      :`Prompt reading plus writing a ${N.toLocaleString()}-token answer to a ${L.toLocaleString()}-token prompt, shortest first.`;
+    drawHBar($("#cChart"),rows,{unit:"seconds"});return;
+  }
+  if(mode==="price"||mode==="cpp"){
+    const rows=hs.map(h=>{const x=val(h),p=priceOf(h,memFor(h)),en=energy(h,x.v);
+      let v=null,empty="",vt="";
+      if(!p){empty=h.priceNote||"no current price"} else if(p.owned){empty="already owned"}
+      else if(mode==="price"){v=p.usd;vt=money(p.usd)}
+      else if(x.v==null){empty="doesn't fit"} else {v=p.usd/x.v;vt=money(v)+(x.meas?" ✓":"")+(x.r.status==="offload"?" ↯":"")+(x.r.status==="tight"?" *":"")}
+      const tip=`<b>${esc(h.name)}</b> · ${memFor(h)} GB<br>${p&&p.usd?`Price: <b>${money(p.usd)}</b>${p.gpu!=null?` (${money(p.gpu)} card + ${money(p.base)} base PC)`:""}`:esc(empty)}`+
+        (x.v!=null?`<br>${m.name}: <b>${fmt(x.v)} tok/s</b> ${x.meas?"measured":"estimated"}`:"")+
+        (p&&p.usd&&x.v!=null?`<br><b>${money(p.usd/x.v)}</b> per tok/s · ${fmt(x.v/p.usd*1000)} tok/s per $1,000`:"")+
+        (en?`<br>~${en.w} W while generating · ~${money(en.month)}/month at ${costCfg.hours} h/day`:"");
+      const bd=bandOf(x.v);
+      return {label:h.name,strong:h.id===baseline,value:v,valueText:vt,empty,color:BAND_COL[bd],tip:tip+(x.v!=null?`<br>Speed rating: <b>${BAND[bd]}</b>`:"")};
+    }).sort((a,b)=>(a.value??1e12)-(b.value??1e12));
+    $("#cKey").innerHTML=SPEED_KEY; $("#cKey").style.display="";
+    $("#cTitle").textContent= mode==="price"?"What each system costs":`${m.name}: hardware cost per tok/s`;
+    $("#cSub").textContent= mode==="price"?`Estimated US price at the selected memory size, cheapest first. GPU PCs include a ${money(costCfg.basePC)} base PC (edit under Cost assumptions). Bar color shows how fast ${m.name} runs on each.`
+       :`Price divided by generation speed for ${m.name}, so lower means better value. Bar color shows how fast it runs. ✓ = speed measured by users.`;
+    drawHBar($("#cChart"),rows,{unit:mode==="price"?"US$":"US$ per tok/s"});return;
+  }
+  const rows=hs.map(h=>{const x=val(h);let v=x.v;
+    if(mode==="rel") v = (x.v==null||bv.v==null)?null:x.v/bv.v;
+    const tag=x.meas?" ✓":"";
+    const bd=bandOf(x.v);
+    return {label:h.name,strong:h.id===baseline,value:v,color:BAND_COL[bd],empty:x.v==null?"doesn't fit":(bv.v==null?"baseline can't run it":"—"),
+      valueText:v==null?"":(mode==="rel"?v.toFixed(1)+"×":fmt(v))+tag,
+      tip:`<b>${esc(h.name)}</b>${h.id===baseline?" (baseline)":""} · ${memFor(h)} GB<br>${x.v==null?"Doesn't fit at these settings":`<b>${fmt(x.v)} tok/s</b> ${x.meas?`measured (median of ${x.meas})`:"estimated"}`}${x.v!=null&&bv.v!=null&&h.id!==baseline?`<br>${(x.v/bv.v).toFixed(1)}× the baseline`:""}${x.r.status==="offload"?"<br>Spills into system RAM":""}${x.r.status==="tight"?"<br>Needs the GPU memory limit raised":""}${x.v!=null?`<br>Speed rating: <b>${BAND[bd]}</b>`:""}`};})
+    .sort((a,b)=>(b.value??-1)-(a.value??-1));
+  $("#cTitle").textContent= mode==="rel"?`${m.name}: times faster than the ${bh.name.replace(/ \(.*\)/,"")}`:`${m.name}: speed on each system`;
+  $("#cSub").textContent= mode==="rel"?(bv.v==null?`The baseline can't run ${m.name} at these settings, so there's nothing to compare against. Pick a smaller model or switch to Speed.`:"Generation speed relative to the baseline (1.0×). Bar color shows the actual speed rating. ✓ = measured by users.")
+     :`Generation speed (tok/s) at ${q.id}, ${ctxLabel(ctx)} context, 4K conversation so far. ✓ = measured by users; others are calibrated estimates.`;
+  $("#cKey").innerHTML=SPEED_KEY; $("#cKey").style.display="";
+  drawHBar($("#cChart"),rows,{refs: mode==="rel"?[{v:1,label:"baseline",fmt:()=>"1×"}]:[{v:15,label:"comfortable"},{v:40,label:"snappy"}],unit:mode==="rel"?"× baseline":"tok/s"});
+}
+function renderCtxChart(m,h,mem,q,ctx,kvMul){
+  const host=document.getElementById("ctxChart"); if(!host) return;
+  const xs=[512,2048,4096,8192,16384,32768,65536,131072].filter(c=>c<=Math.max(ctx,4096));
+  const mk=(hh,mm,name,color)=>({name,color,pts:xs.map(c=>{const r=estimate(m,hh,mm,q,ctx,{kvMul,fill:c});return r.status==="no"?null:[c,r.tps]}).filter(Boolean)});
+  const series=[mk(h,mem,h.name.replace(/ \(.*\)/,""),"var(--c1)")];
+  const bh=hwById(baseline); if(bh.id!==h.id) series.push(mk(bh,memFor(bh),bh.name.replace(/ \(.*\)/,""),"var(--c2)"));
+  drawLines(host,series.filter(s=>s.pts.length),{xs,xfmt:x=>x>=1024?Math.round(x/1024)+"K":(x/1024).toFixed(1)+"K",tipFmt:x=>`${ctxLabel(x)} tokens so far`});
+}
+function renderMultiChart(m,h,mem,q,ctx,rt,m2GB,ok){
+  const host=document.getElementById("multiChart"); if(!host) return;
+  const xs=[1,2,4,6,8,12,16,24,32], seq=rt.a===0, a=rt.a*(isMoE(m)?.8:1);
+  const tot=[],per=[];
+  if(ok) for(const n of xs){const kvs=seq?1:n,e=kvGB(m,ctx)*(kvs-1)+m2GB;const x=estimate(m,h,mem,q,ctx,{extraGB:e,allowOffload:rt.id!=="vllm",fill:ctx/2});if(x.status==="no")break;
+    const ag=x.tps*(seq?1:Math.min(n,Math.pow(n,a)));tot.push([n,ag]);per.push([n,seq?x.tps/n:ag/n]);}
+  drawLines(host,[{name:"Total",color:"var(--c1)",pts:tot},{name:seq?"Each (avg, queued)":"Each user",color:"var(--c2)",pts:per}],{xs,xfmt:x=>x,tipFmt:x=>`${x} concurrent`});
+}
+function renderAccChart(rows){
+  const pts=rows.filter(r=>r.est).map(r=>({x:r.b.tg,y:r.est,hollow:r.b.ctx>8192,
+    tip:`<b>${esc(r.m.name)}</b> on ${esc(r.h.name)}<br>Measured <b>${r.b.tg}</b> · estimated <b>${fmt(r.est)}</b> tok/s<br>${esc(r.b.rt)} · ${ctxLabel(r.b.ctx)} context`}));
+  if(pts.length) drawScatter(document.getElementById("accChart"),pts);
+}
+function renderTtftChart(m,h,mem,q){
+  const host=document.getElementById("ttftChart"); if(!host) return;
+  const xs=[500,2000,8000,16000,32000,64000,128000];
+  const mk=(hh,mm,name,color)=>({name,color,pts:xs.map(L=>{const t=timing(m,hh,mm,q,L,0);return t.ttft==null?null:[L,t.ttft]}).filter(Boolean)});
+  const series=[mk(h,mem,h.name.replace(/ \(.*\)/,""),"var(--c1)")];
+  const bh=hwById(baseline); if(bh.id!==h.id) series.push(mk(bh,memFor(bh),bh.name.replace(/ \(.*\)/,""),"var(--c2)"));
+  drawLines(host,series.filter(s=>s.pts.length),{xs,xfmt:x=>x>=1000?Math.round(x/1000)+"K":x,unit:"",yLog:true,
+    vfmt:v=>secs(v),yTicks:[0.1,1,10,60,600,3600,36000],tickFmt:v=>({0.1:"0.1 s",1:"1 s",10:"10 s",60:"1 min",600:"10 min",3600:"1 h",36000:"10 h"})[v],
+    tipFmt:x=>`${x.toLocaleString()}-token prompt`});
+}
+/* quality vs speed scatter: x = tok/s (log), y = quality */
+function renderQuality(){
+  const h=hwById($("#qHw").value), mem=+$("#qMem").value, q=QUANTS.find(x=>x.id===$("#qQuant").value), ver=$("#qVer").value;
+  const loss=(C.quantLoss||{})[q.id]||0;
+  const pts=[],missing=[],nofit=[];
+  for(const m of MODELS){
+    const sc=m.quality&&m.quality[ver]; if(sc==null){missing.push(m.name);continue}
+    const r=estimate(m,h,mem,q,32768); if(r.status==="no"){nofit.push(m.name);continue}
+    const rows=q.id==="Q4_K_M"?measured(m,h):[]; const tps=rows.length?median(rows.map(b=>b.tg)):r.tps;
+    const adj=sc*(1-(m.fixed?0:loss)), bd=bandOf(tps);
+    pts.push({x:tps,y:adj,label:m.name,color:BAND_COL[bd],meas:rows.length,
+      tip:`<b>${esc(m.name)}</b><br>Quality ${ver}: <b>${fmt(adj)}</b>${loss&&!m.fixed?` (${sc} at full precision, −${(loss*100).toFixed(1)}% for ${q.id})`:""}<br>${fmt(tps)} tok/s on ${esc(h.name)} ${rows.length?"(measured)":"(estimated)"} · ${BAND[bd]}${r.status==="offload"?"<br>Spills into system RAM":""}`});
+  }
+  $("#qTitle").textContent=`Quality vs speed on ${h.name} (${mem} GB)`;
+  $("#qSub").textContent=`Artificial Analysis Intelligence Index ${ver}, adjusted for ${q.id} accuracy loss; speed at 32K context. Dot color = speed rating.`;
+  $("#qMissing").textContent=[nofit.length?`Doesn't fit at these settings: ${nofit.join(", ")}.`:"",missing.length?`Not scored on ${ver}: ${missing.join(", ")}.`:""].join(" ");
+  const host=$("#qChart"); host.innerHTML="";
+  if(!pts.length){host.innerHTML='<p class="note">No scored model fits on this machine at these settings.</p>';return}
+  const W=host.clientWidth||600,H=320,l=40,r=16,t=14,b=34;
+  const xs=pts.map(p=>p.x), ymax=niceMax(Math.max(...pts.map(p=>p.y))*1.15);
+  const lo=Math.pow(10,Math.floor(Math.log10(Math.min(...xs)))), hi=Math.pow(10,Math.ceil(Math.log10(Math.max(...xs))));
+  const X=v=>l+(W-l-r)*(Math.log10(v)-Math.log10(lo))/(Math.log10(hi)-Math.log10(lo)), Y=v=>t+(H-t-b)*(1-v/ymax);
+  const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,height:H,role:"img"},host);
+  for(let d=lo;d<=hi*1.0001;d*=10)for(const k of[1,2,5]){const v=d*k;if(v<lo||v>hi)continue;el("line",{x1:X(v),x2:X(v),y1:t,y2:H-b,class:"grid"},svg);txt(svg,X(v),H-b+16,tfmt(v),{"text-anchor":"middle"})}
+  for(const v of ticks(ymax)){el("line",{x1:l,x2:W-r,y1:Y(v),y2:Y(v),class:"grid"},svg);txt(svg,l-8,Y(v)+4,tfmt(v),{"text-anchor":"end"})}
+  for(const [v,n] of [[15,"comfortable"],[40,"snappy"]]) if(v>lo&&v<hi){el("line",{x1:X(v),x2:X(v),y1:t,y2:H-b,class:"ref"},svg);txt(svg,X(v)+4,t+10,n,{})}
+  txt(svg,W-r,H-2,"tok/s on this machine (log) →",{"text-anchor":"end"});txt(svg,l,t-2,"↑ quality",{});
+  const placed=[];
+  pts.sort((a,b)=>b.y-a.y).forEach(p=>{
+    const cx=X(p.x),cy=Y(p.y);
+    el("circle",{cx,cy,r:5.5,fill:p.color,stroke:cssv("--aether-surface"),"stroke-width":2},svg);
+    let ly=cy-9, anchor=cx>W-140?"end":"start", lx=anchor==="end"?cx-9:cx+9;
+    while(placed.some(o=>Math.abs(o.y-ly)<13&&Math.abs(o.x-lx)<120)) ly+=13;
+    placed.push({x:lx,y:ly});
+    txt(svg,lx,ly+4,p.label+(p.meas?" ✓":""),{class:"ink halo","text-anchor":anchor});
+    const hit=el("circle",{cx,cy,r:12,class:"hit",style:"fill:transparent"},svg);
+    hit.addEventListener("mousemove",e=>showTip(e,p.tip));hit.addEventListener("mouseleave",hideTip);
+  });
+  /* tables */
+  $("#qTab").innerHTML=`<thead><tr><th>Model</th><th>v5</th><th>v4</th><th>Active params</th></tr></thead><tbody>`+
+    [...MODELS].sort((a,b)=>((b.quality?.v5??-1)-(a.quality?.v5??-1))||((b.quality?.v4??-1)-(a.quality?.v4??-1))).map(m=>`<tr><td>${m.name}</td><td>${m.quality?.v5??"—"}${m.quality?.v5src?` <span class="note">${srcLink(m.quality.v5src)}</span>`:""}</td><td>${m.quality?.v4??"—"}${m.quality?.v4src?` <span class="note">${srcLink(m.quality.v4src)}</span>`:""}</td><td>${m.active}B${isMoE(m)?" (MoE)":""}</td></tr>`).join("")+"</tbody>";
+  $("#qLoss").innerHTML=QUANTS.map(x=>`<tr><td>${x.id}</td><td>${Math.round(x.bpw/4.85*100)}%</td><td>${(((C.quantLoss||{})[x.id]||0)*100).toFixed(1)}%</td></tr>`).join("");
+  $("#qLossSrc").innerHTML=srcLink("quantStudy");
+}
+/* redraw on resize */
+const ro=new ResizeObserver(()=>{clearTimeout(ro.t);ro.t=setTimeout(()=>{renderCompareChart();renderDetail();renderMulti();renderAcc();renderQuality()},120)});
+
+function alertNote(t){const n=$("#cMsg");if(n){n.textContent=t;setTimeout(()=>{n.textContent=""},4000)}}
+/* ---------- events ---------- */
+const tabs=[...document.querySelectorAll("#tabs button")];
+function showTab(t){tabs.forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));document.querySelectorAll("section[role=tabpanel]").forEach(s=>s.classList.toggle("on",s.id===t));}
+tabs.forEach(b=>b.onclick=()=>{showTab(b.dataset.t);renderCompareChart();renderDetail();renderMulti();renderAcc();renderQuality()});
+
+$("#pick").addEventListener("change",e=>{
+  const t=e.target;
+  if(t.dataset.hw){sel=t.checked?[...sel,t.dataset.hw]:sel.filter(x=>x!==t.dataset.hw);store.set("sel",sel)}
+  if(t.dataset.mem){memSel[t.dataset.mem]=+t.value;store.set("mem",memSel)}
+  renderPick();renderMatrix();renderData();
+});
+$("#baseline").onchange=e=>{baseline=e.target.value;store.set("baseline",baseline);if(!sel.includes(baseline))sel.push(baseline);renderPick();renderMatrix();renderDetail()};
+["#quant","#ctx","#mfilter","#cellMode"].forEach(s=>$(s).onchange=renderMatrix);
+["#cModel","#cMode","#cPrompt","#cOut"].forEach(s=>$(s).onchange=renderCompareChart);
+[["#kBase","basePC"],["#kKwh","kwh"],["#kHours","hours"]].forEach(([id,k])=>{const e=$(id);e.value=costCfg[k];
+  e.oninput=()=>{const lim={basePC:1e6,kwh:10,hours:24}[k];const v=parseFloat(e.value);if(!(v>=0&&v<=lim))return;costCfg[k]=v;store.set("cost",costCfg);renderCompareChart();renderDetail();renderData()}});
+$("#mtx").addEventListener("click",e=>{
+  const td=e.target.closest("td.cell");if(!td)return;
+  $("#dModel").value=td.dataset.m;$("#dHw").value=td.dataset.h;fillMem($("#dMem"),hwById(td.dataset.h));
+  $("#dQuant").value=$("#quant").value;$("#dCtx").value=$("#ctx").value;renderDetail();showTab("detail");window.scrollTo(0,0);
+});
+["#dModel","#dMem","#dQuant","#dCtx","#dKv","#dFill"].forEach(s=>$(s).onchange=renderDetail);
+$("#dHw").onchange=()=>{fillMem($("#dMem"),hwById($("#dHw").value));renderDetail()};
+["#uModel","#uMem","#uQuant","#uCtx","#uRt","#uModel2"].forEach(s=>$(s).onchange=renderMulti);
+["#qMem","#qQuant","#qVer"].forEach(s=>$(s).onchange=renderQuality);
+$("#qHw").onchange=()=>{fillMem($("#qMem"),hwById($("#qHw").value));renderQuality()};
+$("#uN").oninput=renderMulti;
+$("#uHw").onchange=()=>{fillMem($("#uMem"),hwById($("#uHw").value));renderMulti()};
+$("#eff").oninput=e=>{effMul=+e.target.value;$("#effV").textContent=effMul.toFixed(2)+"×";renderMatrix();renderDetail();renderMulti();renderAcc()};
+$("#cAdd").onclick=()=>{
+  if(custom.length>=30){alertNote("You can add up to 30 custom systems.");return}
+  const h=cleanCustom({id:"c"+Date.now(),name:$("#cName").value,kind:$("#cKind").value,mem:$("#cMem").value,bw:$("#cBw").value,sys:$("#cSys").value,usd:$("#cUsd").value,watts:$("#cW").value});
+  if(!h){alertNote("Enter memory (1–2048 GB) and bandwidth (1–20000 GB/s).");return}
+  HW.push(h);custom.push(h);sel.push(h.id);store.set("custom",custom);store.set("sel",sel);initSelectors();renderAll();
+};
+$("#htab").addEventListener("click",e=>{
+  const id=e.target.dataset.del;if(!id)return;
+  const i=HW.findIndex(h=>h.id===id);if(i>=0)HW.splice(i,1);
+  const c=custom.filter(h=>h.id!==id);store.set("custom",c);custom.length=0;c.forEach(x=>custom.push(x));
+  sel=sel.filter(x=>x!==id);store.set("sel",sel);if(baseline===id){baseline=D.defaults.baseline;store.set("baseline",baseline)}
+  initSelectors();renderAll();
+});
+
+/* ---------- init ---------- */
+function initSelectors(){
+  fillHw($("#baseline"),baseline);
+  fillQuant($("#quant"));fillCtx($("#ctx"));fillModels($("#cModel"),$("#cModel").value||"q35-9b");
+  fillModels($("#dModel"),"q35-9b");fillHw($("#dHw"),baseline);fillMem($("#dMem"),hwById(baseline));fillQuant($("#dQuant"));fillCtx($("#dCtx"));
+  fillModels($("#uModel"),"q36-35a3");fillHw($("#uHw"),"mini-m5p");fillMem($("#uMem"),hwById("mini-m5p"));fillQuant($("#uQuant"));fillCtx($("#uCtx"),65536);
+  $("#uModel2").innerHTML=`<option value="">None</option>`+opts(MODELS,m=>m.id,m=>m.name,"");
+  $("#uRt").innerHTML=opts(D.runtimesConcurrency,r=>r.id,r=>r.name,"ollamaN");
+  fillHw($("#qHw"),$("#qHw").value||baseline);fillMem($("#qMem"),hwById($("#qHw").value));fillQuant($("#qQuant"));
+}
+function renderAll(){renderPick();renderMatrix();renderDetail();renderMulti();renderData();renderQuality()}
+function resetSaved(){try{Object.keys(localStorage).filter(k=>k.startsWith("lac2_")).forEach(k=>localStorage.removeItem(k))}catch(e){} location.reload()}
+$("#resetAll").onclick=resetSaved;
+try{
+  buildEff();initSelectors();renderRemote();renderHow();renderAcc();renderAll();
+  ro.observe(document.querySelector("main"));
+}catch(err){
+  /* If saved settings ever break the page, clear them once and reload; otherwise show a plain message. */
+  let tried=false;try{tried=sessionStorage.getItem("lac2_recovered")==="1";sessionStorage.setItem("lac2_recovered","1")}catch(e){}
+  if(!tried){resetSaved()}
+  else{const m=document.createElement("p");m.className="callout bad";m.textContent="Something went wrong loading the app. Try reloading the page.";document.querySelector("main").prepend(m);console.error(err)}
+}
+</script>
+</body>
+</html>
