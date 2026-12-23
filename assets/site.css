@@ -126,6 +126,10 @@
   .case h2{font-size:var(--aether-font-size-lg);margin:40px 0 12px}
   .case p,.case li{color:var(--aether-muted)}
   .case .result{background:var(--aether-surface);border-left:3px solid var(--aether-primary);border-radius:0 var(--aether-radius-control) var(--aether-radius-control) 0;padding:16px 20px;color:var(--aether-text)}
+  .case table{border-collapse:collapse;margin:20px 0}
+  .case th,.case td{text-align:left;padding:8px 32px 8px 0;border-bottom:1px solid var(--aether-border);color:var(--aether-muted)}
+  .case th{color:var(--aether-text);font-weight:600}
+  .case li{margin:8px 0}
   .pager{display:flex;justify-content:space-between;gap:16px;margin-top:56px;padding-top:24px;border-top:1px solid var(--aether-border)}
   .pager a{text-decoration:none}
 

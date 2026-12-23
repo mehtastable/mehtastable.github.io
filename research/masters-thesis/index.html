@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Master's thesis · Jeremy Quijano</title>
-<meta name="description" content="Master's thesis: [title].">
+<meta name="description" content="Master's thesis: Seizure Prediction Using Nonlinear Phase Space Analysis and Machine Learning.">
 <meta property="og:title" content="Master's thesis · Jeremy Quijano">
-<meta property="og:description" content="Master's thesis: [title].">
+<meta property="og:description" content="Master's thesis: Seizure Prediction Using Nonlinear Phase Space Analysis and Machine Learning.">
 <link rel="icon" href="/assets/favicon.ico">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/aether.css">
-<link rel="stylesheet" href="/assets/atmospheres/aether-atmospheres.css?v=2.3.0-0.4.0-45faa44">
-<link rel="stylesheet" href="/assets/site.css?v=2.3.0-0.4.0-45faa44">
+<link rel="stylesheet" href="/assets/atmospheres/aether-atmospheres.css?v=2.3.0-0.4.0-5f3e4bd">
+<link rel="stylesheet" href="/assets/site.css?v=2.3.0-0.4.0-5f3e4bd">
 <!-- Appearance: catalog (generated), your settings, then apply before the page draws -->
-<script src="/assets/atmospheres/catalog.js?v=2.3.0-0.4.0-45faa44"></script>
-<script src="/assets/site-config.js?v=2.3.0-0.4.0-45faa44"></script>
-<script src="/assets/appearance-head.js?v=2.3.0-0.4.0-45faa44"></script>
+<script src="/assets/atmospheres/catalog.js?v=2.3.0-0.4.0-5f3e4bd"></script>
+<script src="/assets/site-config.js?v=2.3.0-0.4.0-5f3e4bd"></script>
+<script src="/assets/appearance-head.js?v=2.3.0-0.4.0-5f3e4bd"></script>
 </head>
 <body>
 
@@ -54,59 +54,45 @@
     <p class="crumbs"><a href="/">Home</a> / <a href="/research/">Research</a> / Master's thesis</p>
     <nav class="tabs" aria-label="Research pages"><a href="/research/">Overview</a><a href="/research/senior-thesis/">Senior thesis</a><a href="/research/masters-thesis/" aria-current="page">Master's thesis</a><a href="/research/phd-dissertation/">PhD dissertation</a><a href="/research/other/">Other research</a></nav>
     <article class="case">
-      <p class="eyebrow">Master's thesis · [YYYY]</p>
-      <h1>[Thesis title]</h1>
-      <p class="lede">[One-sentence summary a non-specialist could repeat.]</p>
-      
-      <div class="cta">
-        <a class="btn primary" href="#">Read the thesis (PDF) ↓</a>
-        <a class="btn" href="#">Code on GitHub ↗</a>
-        <a class="btn" href="#">Slides ↗</a>
-      </div>
+      <p class="eyebrow">Master's thesis · 2026</p>
+      <h1>Seizure Prediction Using Nonlinear Phase Space Analysis and Machine Learning</h1>
+      <p class="lede">Can a neural network predict seizures better than a simple threshold search? With the features I tested, no.</p>
 
       <div class="meta">
-        <div><small>Degree</small>[M.S., Major]</div>
-        <div><small>Institution</small>[University]</div>
-        <div><small>Advisor</small>[Name]</div>
-        <div><small>Year</small>[YYYY]</div>
+        <div><small>Degree</small>M.S., Computer Science</div>
+        <div><small>Institution</small>University of South Alabama</div>
+        <div><small>Advisor</small>Dr. J. Todd McDonald</div>
+        <div><small>Year</small>2026</div>
       </div>
 
       <h2>Abstract</h2>
-      <p>[Paste or shorten the abstract: 3 to 5 sentences.]</p>
-
-      <div class="figure">[Key figure: put images in /assets/img/]</div>
-
-      <h2>Motivation</h2>
-      <p>[Why this question matters, in plain language.]</p>
-
-      <h2>Data</h2>
-      <p>[Source, size, and how you cleaned or reduced it.]</p>
-
-      <h2>Methods</h2>
-      <p>[Models, pipelines and the key decisions.]</p>
+      <p>Epilepsy, often characterized as recurrent seizures, affects roughly 50 million people worldwide. Although about 70% of patients react well to medications, that leaves about 30% of patients who need alternative treatment methods. Seizure prediction methods can help those suffering from seizures to live a more normal life.</p>
+      <p>This thesis used nonlinear phase space analysis (NLPSA) to reconstruct the underlying dynamics of brain activity using a single bipolar EEG channel, based on Takens' theorem to represent the dynamics as graphs. Differences in graph dissimilarity measures (DMs) were used as biomarkers for seizure onset. The key contribution of this thesis was a comparison of machine learning, multilayer perceptron (MLP) and long short-term memory (LSTM) networks, against the traditional NLPSA brute-force thresholding search, both using the same DM features.</p>
+      <p>Under cross-validation (CV), MLP achieved a prediction distance of 0.315, and LSTM achieved a prediction distance of 0.321. However, neither machine learning method was able to improve, or get close to, the brute-force search prediction distance of 0.0901. A likely reason for this was the scale of data reduction done by NLPSA to create graph DM feature signals. The information encoded in the original EEG signal was not retained after the graph construction and DM calculations, thus leaving little structure and useful information for the machine learning models to learn.</p>
 
       <h2>Results</h2>
-      <p class="result">[The headline finding, stated plainly, with a number if possible.]</p>
-      <p>[Supporting detail and figures.]</p>
-
-      <h2>Conclusions and future work</h2>
-      <p>[What it means, its limits, and what you'd do next.]</p>
-
-      <h2>Publications and presentations</h2>
-      <ul><li>[Title, venue, year]</li></ul>
+      <p class="result">The brute-force threshold search beat both neural networks by a wide margin.</p>
+      <table>
+        <thead><tr><th>Method</th><th>Prediction distance</th></tr></thead>
+        <tbody>
+          <tr><td>Brute-force search</td><td>0.0901</td></tr>
+          <tr><td>MLP</td><td>0.315</td></tr>
+          <tr><td>LSTM</td><td>0.321</td></tr>
+        </tbody>
+      </table>
+      <p>A lower prediction distance is better. All three methods used the same features. The MLP and LSTM scores are from cross-validation. The brute-force score is not, because that method searches for the best thresholds instead of training a model.</p>
 
       <h2>Cite this work</h2>
-      <pre class="cite"><code>@thesis{quijano_YYYY,
+      <pre class="cite"><code>@mastersthesis{quijano_2026,
   author = {Jeremy Quijano},
-  title  = {[Thesis title]},
-  school = {[University]},
-  year   = {YYYY},
-  type   = {Master's thesis}
+  title  = {Seizure Prediction Using Nonlinear Phase Space Analysis and Machine Learning},
+  school = {University of South Alabama},
+  year   = {2026}
 }</code></pre>
 
       <nav class="pager" aria-label="More research">
         <a href="/research/">← All research</a>
-        <a href="#">Next →</a>
+        <a href="/research/phd-dissertation/">PhD dissertation →</a>
       </nav>
     </article>
   </div>
@@ -119,6 +105,6 @@
     <span>Styled with the Aether design system · Hosted on GitHub Pages</span>
   </div>
 </footer>
-<script src="/assets/site.js?v=2.3.0-0.4.0-45faa44"></script>
+<script src="/assets/site.js?v=2.3.0-0.4.0-5f3e4bd"></script>
 </body>
 </html>

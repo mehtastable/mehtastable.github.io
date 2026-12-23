@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Senior thesis · Jeremy Quijano</title>
-<meta name="description" content="Senior thesis: [title].">
+<meta name="description" content="Senior thesis: Quasar Spectra Analysis Using Machine Learning.">
 <meta property="og:title" content="Senior thesis · Jeremy Quijano">
-<meta property="og:description" content="Senior thesis: [title].">
+<meta property="og:description" content="Senior thesis: Quasar Spectra Analysis Using Machine Learning.">
 <link rel="icon" href="/assets/favicon.ico">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/aether.css">
-<link rel="stylesheet" href="/assets/atmospheres/aether-atmospheres.css?v=2.3.0-0.4.0-45faa44">
-<link rel="stylesheet" href="/assets/site.css?v=2.3.0-0.4.0-45faa44">
+<link rel="stylesheet" href="/assets/atmospheres/aether-atmospheres.css?v=2.3.0-0.4.0-5f3e4bd">
+<link rel="stylesheet" href="/assets/site.css?v=2.3.0-0.4.0-5f3e4bd">
 <!-- Appearance: catalog (generated), your settings, then apply before the page draws -->
-<script src="/assets/atmospheres/catalog.js?v=2.3.0-0.4.0-45faa44"></script>
-<script src="/assets/site-config.js?v=2.3.0-0.4.0-45faa44"></script>
-<script src="/assets/appearance-head.js?v=2.3.0-0.4.0-45faa44"></script>
+<script src="/assets/atmospheres/catalog.js?v=2.3.0-0.4.0-5f3e4bd"></script>
+<script src="/assets/site-config.js?v=2.3.0-0.4.0-5f3e4bd"></script>
+<script src="/assets/appearance-head.js?v=2.3.0-0.4.0-5f3e4bd"></script>
 </head>
 <body>
 
@@ -56,12 +56,11 @@
     <article class="case">
       <p class="eyebrow">Senior thesis · 2019</p>
       <h1>Quasar Spectra Analysis Using Machine Learning</h1>
-      <p class="lede">A machine-learning classifier for intergalactic medium absorption spectra across initial-condition parameters.</p>
+      <p class="lede">Can a neural network tell how hot the gas between galaxies is from the light passing through it? A test with simulated spectra.</p>
       
       <div class="cta">
-        <a class="btn primary" href="#">Read the thesis (PDF) ↓</a>
+        <a class="btn primary" href="https://github.com/mehtastable/Quasar-Spectra-Analysis-Using-Machine-Learning/blob/master/Senior_Thesis.pdf">Read the thesis (PDF) ↗</a>
         <a class="btn" href="https://github.com/mehtastable/Quasar-Spectra-Analysis-Using-Machine-Learning">Code on GitHub ↗</a>
-        <a class="btn" href="#">Slides ↗</a>
       </div>
 
       <div class="meta">
@@ -72,28 +71,48 @@
       </div>
 
       <h2>Abstract</h2>
-      <p>[Paste or shorten the abstract: 3 to 5 sentences.]</p>
-
-      <div class="figure">[Key figure: put images in /assets/img/]</div>
+      <p>Simulations of the gas between galaxies can look almost identical when their starting conditions are similar, which makes them hard to tell apart by eye. I trained a convolutional neural network to sort simulated quasar spectra by the temperature of that gas. It labeled 96% of clean test spectra correctly. Accuracy fell as I added noise, to 64% at a noise level of 0.15, and the model stopped working at 0.20. A model trained on noisy data was less accurate overall, but much steadier when the amount of noise changed.</p>
 
       <h2>Motivation</h2>
-      <p>[Why this question matters, in plain language.]</p>
+      <p>Light from a distant quasar passes through gas on its way to us, and hydrogen in that gas absorbs some of it. The result is a series of dips in the spectrum called the Lyman-alpha forest. The shape of those dips depends partly on how hot the gas is, so they hold clues about the history of the universe.</p>
+      <p>If a model could match an observed spectrum to the simulation most like it, that would give researchers another way to study this gas. I wanted to find out whether that was realistic, and where it would break down.</p>
 
       <h2>Data</h2>
-      <p>[Source, size, and how you cleaned or reduced it.]</p>
+      <p>I used three sets of simulated spectra that differ mainly in gas temperature: about 5,100, 7,400 and 10,900 K. Each set was split into 5,000 one-dimensional spectra of 2,048 pixels, for 15,000 in total.</p>
+      <p>To make the simulations more like real observations, I created versions with six levels of random noise, from 0.01 to 0.20. I also made versions scaled between 0.8 and 1.2 times their original height.</p>
 
       <h2>Methods</h2>
-      <p>[Models, pipelines and the key decisions.]</p>
+      <p>The model is a one-dimensional convolutional neural network built in Python with TensorFlow. It has three blocks, each with two convolutions followed by max pooling, and a final layer that picks one of the three temperatures. I trained it for 15 epochs with the Adam optimizer.</p>
+      <p>I held back 10% of each set for testing and split the rest 80/20 into training and validation. I trained a separate model at each noise level, then tested every model on every level.</p>
 
       <h2>Results</h2>
-      <p class="result">[The headline finding, stated plainly, with a number if possible.]</p>
-      <p>[Supporting detail and figures.]</p>
+      <p class="result">The model identified the gas temperature in 96% of clean test spectra, where guessing would get 33%.</p>
+      <table>
+        <thead><tr><th>Noise level</th><th>Test accuracy</th></tr></thead>
+        <tbody>
+          <tr><td>None</td><td>96%</td></tr>
+          <tr><td>0.01</td><td>90%</td></tr>
+          <tr><td>0.02</td><td>85%</td></tr>
+          <tr><td>0.05</td><td>76%</td></tr>
+          <tr><td>0.10</td><td>72%</td></tr>
+          <tr><td>0.15</td><td>64%</td></tr>
+          <tr><td>0.20</td><td>33% (same as guessing)</td></tr>
+        </tbody>
+      </table>
+      <p>In this table, each model was trained and tested at the same noise level.</p>
+      <ul>
+        <li><strong>Training on clean data doesn't carry over.</strong> The model that scored 96% on clean spectra dropped to 33% with even the smallest amount of noise.</li>
+        <li><strong>Training on noisy data makes the model steadier.</strong> The model trained at 0.15 scored between 60% and 65% at every noise level, including no noise at all.</li>
+        <li><strong>Changing the scale mattered less.</strong> Without retraining, the clean model stayed above 92% on spectra scaled from 0.8 to 1.2.</li>
+        <li><strong>The middle temperature was the hardest.</strong> As noise increased, the 7,400 K spectra were most often mistaken for the hottest set, which they resemble most. The model trained at 0.20 was the exception: it gave every spectrum the same label.</li>
+      </ul>
 
       <h2>Conclusions and future work</h2>
-      <p>[What it means, its limits, and what you'd do next.]</p>
+      <p>The approach works well on clean simulations, but it isn't accurate enough yet for real observations. The steadiness of the noise-trained model is the most useful result, because the exact noise in an observation usually isn't known.</p>
+      <p>The models also started to overfit in the last few epochs. The next steps would be adding dropout, trying wider convolution windows so the model can use the large features that survive the noise, and testing against problems found in real data, such as bad pixels and gaps.</p>
 
-      <h2>Publications and presentations</h2>
-      <ul><li>[Title, venue, year]</li></ul>
+      <h2>Acknowledgments</h2>
+      <p>Dr. George Becker proposed and led this project. Dr. Simeon Bird and Dr. Elisa Boera gave guidance on machine learning and the model design.</p>
 
       <h2>Cite this work</h2>
       <pre class="cite"><code>@thesis{quijano_2019,
@@ -106,7 +125,7 @@
 
       <nav class="pager" aria-label="More research">
         <a href="/research/">← All research</a>
-        <a href="#">Next →</a>
+        <a href="/research/masters-thesis/">Master's thesis →</a>
       </nav>
     </article>
   </div>
@@ -119,6 +138,6 @@
     <span>Styled with the Aether design system · Hosted on GitHub Pages</span>
   </div>
 </footer>
-<script src="/assets/site.js?v=2.3.0-0.4.0-45faa44"></script>
+<script src="/assets/site.js?v=2.3.0-0.4.0-5f3e4bd"></script>
 </body>
 </html>
