@@ -16,10 +16,6 @@
       "to": "assets/icon-180.png"
     },
     {
-      "from": "tokens/aether.css",
-      "to": "projects/personal/meh-aibench/aether.css"
-    },
-    {
       "from": "brand/apps/meh-datascience/meh-datascience-tile.svg",
       "to": "assets/apps/meh-datascience-tile.svg"
     },
