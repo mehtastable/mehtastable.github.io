@@ -1,8 +1,6 @@
-// Shared site script: appearance (Aether Atmospheres) + filters.
+// Shared site script: appearance + filters.
 
-// Themes, backgrounds and intensities come from assets/atmospheres/catalog.js,
-// which tools/sync_aether.py generates from the Aether kit. Don't edit lists here:
-// update the kit, then run  python3 tools/sync_aether.py
+// Themes, backgrounds and intensities come from assets/atmospheres/catalog.js.
 const CAT = window.AETHER_CATALOG || {};
 const THEMES = CAT.themes || [{ id: "midnight", label: "Midnight", bg: "deep-space" }];
 const SITE = window.SITE_CONFIG || {};

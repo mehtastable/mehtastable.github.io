@@ -1,1 +1,5 @@
 .DS_Store
+# Local style tools
+aether.json
+aether.lock.json
+tools/sync_aether.py

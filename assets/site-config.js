@@ -1,4 +1,4 @@
-// Site settings you can edit by hand. tools/sync_aether.py never touches this file.
+// Site settings you can edit by hand.
 window.SITE_CONFIG = {
   // Background for visitors who haven't picked one:
   //   "random"      a different background each visit (stays the same while they browse)
