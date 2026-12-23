@@ -8,13 +8,14 @@
   .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 
   /* Logo uses the brand tokens so it switches with the theme */
-  .mark .frame{stroke:var(--aether-brand-frame,#A0A0A0)}
-  .mark .face{fill:var(--aether-brand-face,#00FFFF)}
 
   header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--aether-background) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--aether-border)}
   .bar{display:flex;align-items:center;gap:16px;height:64px}
   .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--aether-text);font-weight:600;font-size:18px}
-  .brand svg{width:34px;height:34px}
+  .brand img{display:block;height:32px;width:auto}
+  /* Header logo: navy lettering on the light themes (Daylight and Solar) */
+  .brand .logo-light,:is([data-atmosphere-theme="daylight"],[data-atmosphere-theme="solar"]) .brand .logo-dark{display:none}
+  :is([data-atmosphere-theme="daylight"],[data-atmosphere-theme="solar"]) .brand .logo-light{display:block}
   nav{margin-left:auto;display:flex;gap:4px;align-items:center}
   nav a{color:var(--aether-muted);text-decoration:none;padding:8px 12px;border-radius:var(--aether-radius-control);font-size:14px}
   nav a:hover{color:var(--aether-text);background:var(--aether-surface)}
@@ -39,11 +40,13 @@
 
   .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
   .card{--accent:var(--aether-primary);background:var(--aether-surface);border:1px solid var(--aether-border);border-radius:var(--aether-radius-card);padding:24px;display:flex;flex-direction:column;gap:14px;transition:border-color var(--aether-duration-standard),transform var(--aether-duration-standard)}
+  .card[hidden]{display:none}
   .card:hover{border-color:var(--accent);transform:translateY(-2px)}
   .card.featured{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
   .card-top{display:flex;align-items:center;gap:12px}
   .icon{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);flex:0 0 40px}
   .icon svg{width:22px;height:22px}
+  .app-icon{width:40px;height:40px;border-radius:10px;flex:0 0 40px}
   .card h3{margin:0;font-size:var(--aether-font-size-lg);font-weight:600}
   .kind{font-size:12px;color:var(--aether-muted)}
   .card p{margin:0;color:var(--aether-muted)}

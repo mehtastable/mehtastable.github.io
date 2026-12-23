@@ -13,12 +13,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/aether.css">
-<link rel="stylesheet" href="/assets/atmospheres/aether-atmospheres.css?v=1.6.1-0.4.0-b61cb88">
-<link rel="stylesheet" href="/assets/site.css?v=1.6.1-0.4.0-b61cb88">
+<link rel="stylesheet" href="/assets/atmospheres/aether-atmospheres.css?v=2.3.0-0.4.0-45faa44">
+<link rel="stylesheet" href="/assets/site.css?v=2.3.0-0.4.0-45faa44">
 <!-- Appearance: catalog (generated), your settings, then apply before the page draws -->
-<script src="/assets/atmospheres/catalog.js?v=1.6.1-0.4.0-b61cb88"></script>
-<script src="/assets/site-config.js?v=1.6.1-0.4.0-b61cb88"></script>
-<script src="/assets/appearance-head.js?v=1.6.1-0.4.0-b61cb88"></script>
+<script src="/assets/atmospheres/catalog.js?v=2.3.0-0.4.0-45faa44"></script>
+<script src="/assets/site-config.js?v=2.3.0-0.4.0-45faa44"></script>
+<script src="/assets/appearance-head.js?v=2.3.0-0.4.0-45faa44"></script>
 </head>
 <body>
 
@@ -26,8 +26,8 @@
 <header>
   <div class="wrap bar">
     <a class="brand" href="/" aria-label="mehtastable home">
-      <svg class="mark" viewBox="0 0 320 320" aria-hidden="true"><rect class="frame" x="52" y="52" width="216" height="216" rx="36" fill="none" stroke-width="14"/><rect class="face" x="88" y="114" width="58" height="24" rx="12"/><rect class="face" x="174" y="114" width="58" height="24" rx="12"/><rect class="face" x="88" y="172" width="144" height="24" rx="12"/></svg>
-      mehtastable
+      <img class="logo-dark" src="/assets/brand/mehtastable-wordmark-dark.svg" alt="" width="157" height="32">
+      <img class="logo-light" src="/assets/brand/mehtastable-wordmark-light.svg" alt="" width="157" height="32">
     </a>
     <nav aria-label="Main">
       <a href="/" aria-current="page">Home</a>
@@ -53,7 +53,7 @@
   <div class="wrap hero">
     <p class="eyebrow">Research · data science · engineering</p>
     <h1>Hi, I'm Jeremy. I turn data into answers and ideas into tools.</h1>
-    <p class="lede">[Placeholder intro: one or two sentences on your background and what kind of work you're after.]</p>
+    <p class="lede">I'm a Ph.D. student in Computing and a CyberAICorps Scholarship for Service recipient at the University of South Alabama. I apply machine learning and time-series analysis to security and scientific data.</p>
     <div class="cta">
       <a class="btn primary" href="#explore">Explore my work ↓</a>
       <a class="btn" href="/resume/">Résumé →</a>
@@ -67,13 +67,13 @@
       <p class="sub">Two kinds of work, each with its own pages.</p>
       <div class="grid">
         <div class="card explore-card" style="--accent:var(--aether-analytics)">
-          <div class="card-top"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg></div><div><h3><a href="/research/">Research</a></h3><div class="count">[N] entries</div></div></div>
+          <div class="card-top"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg></div><div><h3><a href="/research/">Research</a></h3><div class="count">5 entries</div></div></div>
           <p>Thesis work and other research: the question, the method, the result.</p>
           <ul class="sublinks"><li><a href="/research/senior-thesis/">Senior thesis</a></li><li><a href="/research/masters-thesis/">Master's thesis</a></li><li><a href="/research/phd-dissertation/">PhD dissertation</a></li><li><a href="/research/other/">Other research</a></li></ul>
           <a class="go" href="/research/">All research →</a>
         </div>
         <div class="card explore-card" style="--accent:var(--aether-primary)">
-          <div class="card-top"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div><div><h3><a href="/projects/">Projects</a></h3><div class="count">[N] entries</div></div></div>
+          <div class="card-top"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div><div><h3><a href="/projects/">Projects</a></h3><div class="count">25 entries</div></div></div>
           <p>Things I build: personal projects, course work and Formula SAE.</p>
           <ul class="sublinks"><li><a href="/projects/personal/">Personal projects</a></li><li><a href="/projects/coursework/">Coursework</a></li><li><a href="/projects/fsae/">Formula SAE</a></li></ul>
           <a class="go" href="/projects/">All projects →</a>
@@ -87,22 +87,20 @@
       <h2>Featured</h2>
       <p class="sub">A few pieces worth a closer look.</p>
       <div class="grid">
-        <!-- Card: copy this block to add an entry. Point href at its page. -->
-        <a class="card" href="/templates/thesis.html" style="--accent:var(--aether-analytics)">
+        <!-- Card: copy this block to add an entry. To link it, change div to a and add href. -->
+        <div class="card" style="--accent:var(--aether-analytics)">
           <div class="card-top"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg></div>
-            <div><h3>Project title</h3><div class="kind">Research · year</div></div></div>
-          <p>[Two-sentence summary: what it is, how you did it, what came out of it.]</p>
-          <ul class="tags"><li>Tag</li><li>Tag</li></ul>
-          <span class="go">Read more →</span>
-        </a>
-        <!-- Card: copy this block to add an entry. Point href at its page. -->
-        <a class="card" href="/templates/project.html" style="--accent:var(--aether-priority)">
+            <div><h3>Seizure prediction</h3><div class="kind">Master's thesis · 2026</div></div></div>
+          <p>Uses nonlinear phase space analysis and machine learning to predict seizures. This was my M.S. thesis at the University of South Alabama, completed in December 2026.</p>
+          <ul class="tags"><li>Python</li><li>PyTorch</li><li>Time series</li></ul>
+        </div>
+        <!-- Card: copy this block to add an entry. To link it, change div to a and add href. -->
+        <div class="card" style="--accent:var(--aether-priority)">
           <div class="card-top"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 15l2-5h14l2 5"/><path d="M3 15h18v3H3z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div>
-            <div><h3>Project title</h3><div class="kind">Formula SAE · season</div></div></div>
-          <p>[Two-sentence summary: what it is, how you did it, what came out of it.]</p>
-          <ul class="tags"><li>Tag</li><li>Tag</li></ul>
-          <span class="go">Read more →</span>
-        </a>
+            <div><h3>Race car telemetry</h3><div class="kind">Formula SAE · 2026</div></div></div>
+          <p>The dashboard, data logging and live telemetry I built for the University of South Alabama's Formula SAE car. It currently reads two sensor channels, and I'm still developing it.</p>
+          <ul class="tags"><li>C/C++</li><li>Python</li><li>ESP32</li><li>CAN bus</li></ul>
+        </div>
       </div>
     </div>
   </section>
@@ -111,13 +109,13 @@
     <div class="wrap about">
       <div>
         <h2>About</h2>
-        <p>[Placeholder: a short paragraph on your path and what you enjoy building.]</p>
-        <p>[Placeholder: what you're looking for next.]</p>
+        <p>I started in physics and astrophysics, with a B.S. from UC Riverside and graduate research at The University of Alabama, where I used machine learning to search for strong gravitational lenses. I then moved into computing at the University of South Alabama, where I finished my M.S. in December 2026 with a thesis on predicting seizures. Most recently, I worked on a five-person team studying hardware Trojans, malicious changes hidden in chip designs, through the power and electromagnetic signals they give off. Outside of research, I build the dashboard, data logging and live telemetry for our Formula SAE car.</p>
+        <p>I'm looking for a Summer 2027 internship in Cyber-AI, data science or data analysis.</p>
       </div>
       <div class="skills">
-        <h4>Data &amp; ML</h4><ul class="tags"><li>Python</li><li>Skill</li><li>Skill</li></ul>
-        <h4>Engineering</h4><ul class="tags"><li>Skill</li><li>Skill</li></ul>
-        <h4>Design</h4><ul class="tags"><li>Skill</li><li>Skill</li></ul>
+        <h4>Data &amp; ML</h4><ul class="tags"><li>scikit-learn</li><li>PyTorch</li><li>TensorFlow</li><li>pandas</li><li>NumPy</li><li>Time-series analysis</li><li>Clustering</li></ul>
+        <h4>Programming</h4><ul class="tags"><li>Python</li><li>C/C++</li><li>Java</li><li>Git</li><li>Linux</li></ul>
+        <h4>Embedded &amp; hardware</h4><ul class="tags"><li>Arduino</li><li>ESP32</li><li>Raspberry Pi</li><li>CAN bus</li></ul>
       </div>
     </div>
   </section>
@@ -128,7 +126,7 @@
         <h2>Let's talk</h2>
         <p class="sub">Questions about a project, or want to work together?</p>
         <div class="cta">
-          <a class="btn primary" href="mailto:YOUR-EMAIL">Email me</a>
+          <a class="btn primary" href="mailto:jq2421@jagmail.southalabama.edu">Email me</a>
           <a class="btn" href="https://github.com/mehtastable">GitHub ↗</a>
         </div>
       </div>
@@ -143,6 +141,6 @@
     <span>Styled with the Aether design system · Hosted on GitHub Pages</span>
   </div>
 </footer>
-<script src="/assets/site.js?v=1.6.1-0.4.0-b61cb88"></script>
+<script src="/assets/site.js?v=2.3.0-0.4.0-45faa44"></script>
 </body>
 </html>

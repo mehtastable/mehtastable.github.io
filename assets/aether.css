@@ -1,4 +1,4 @@
-/* mehtastable Aether 1.6.1 | Semantic design tokens */
+/* mehtastable Aether 2.3.0 | Semantic design tokens */
 :root {
   --aether-color-dark-navy: #00022E;
   --aether-color-navy: #00205B;
@@ -71,13 +71,22 @@
   --aether-accent-green-light: #166534;
 
   --aether-accent-amber-dark: #FBBF24;
-  --aether-accent-amber-light: #92400E;
+  --aether-accent-amber-light: #7A5C00;
 
   --aether-accent-orange-dark: #FFB86B;
   --aether-accent-orange-light: #A34B08;
 
   --aether-accent-rose-dark: #FB7185;
   --aether-accent-rose-light: #B91C1C;
+
+  --aether-accent-orchid-dark: #F0ABFC;
+  --aether-accent-orchid-light: #86198F;
+
+  --aether-accent-lime-dark: #C8E65A;
+  --aether-accent-lime-light: #455A00;
+
+  --aether-accent-sky-dark: #7DD3FC;
+  --aether-accent-sky-light: #075985;
   --aether-font-family: "IBM Plex Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
   --aether-font-weight-body: 400;
   --aether-font-weight-heading: 600;
@@ -170,7 +179,7 @@
   --aether-creative: #6D28D9;
   --aether-analytics: #0F766E;
   --aether-success: #166534;
-  --aether-warning: #92400E;
+  --aether-warning: #7A5C00;
   --aether-priority: #A34B08;
   --aether-error: #B91C1C;
 }

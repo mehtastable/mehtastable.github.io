@@ -1,9 +1,59 @@
 {
   "name": "mehtastable.github.io",
-  "follows": 1,
+  "follows": 2,
   "run": [
     "{python}",
     "tools/sync_aether.py",
     "{kit}"
+  ],
+  "copy": [
+    {
+      "from": "brand/icon/favicon.ico",
+      "to": "assets/favicon.ico"
+    },
+    {
+      "from": "brand/png/icon/mehtastable-tile-dark-180.png",
+      "to": "assets/icon-180.png"
+    },
+    {
+      "from": "tokens/aether.css",
+      "to": "projects/personal/meh-aibench/aether.css"
+    },
+    {
+      "from": "brand/apps/meh-datascience/meh-datascience-tile.svg",
+      "to": "assets/apps/meh-datascience-tile.svg"
+    },
+    {
+      "from": "brand/apps/meh-reference/meh-reference-tile.svg",
+      "to": "assets/apps/meh-reference-tile.svg"
+    },
+    {
+      "from": "brand/apps/meh-benchmark/meh-benchmark-tile.svg",
+      "to": "assets/apps/meh-benchmark-tile.svg"
+    },
+    {
+      "from": "brand/apps/meh-finance/meh-finance-tile.svg",
+      "to": "assets/apps/meh-finance-tile.svg"
+    },
+    {
+      "from": "brand/apps/meh-board/meh-board-tile.svg",
+      "to": "assets/apps/meh-board-tile.svg"
+    },
+    {
+      "from": "brand/apps/meh-desk/meh-desk-tile.svg",
+      "to": "assets/apps/meh-desk-tile.svg"
+    },
+    {
+      "from": "brand/apps/meh-tutorials/meh-tutorials-tile.svg",
+      "to": "assets/apps/meh-tutorials-tile.svg"
+    },
+    {
+      "from": "brand/wordmark/mehtastable-wordmark-dark.svg",
+      "to": "assets/brand/mehtastable-wordmark-dark.svg"
+    },
+    {
+      "from": "brand/wordmark/mehtastable-wordmark-light.svg",
+      "to": "assets/brand/mehtastable-wordmark-light.svg"
+    }
   ]
 }
