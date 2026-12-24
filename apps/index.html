@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" class="aether-atmosphere" data-aether-theme="midnight" data-atmosphere-theme="midnight" data-atmosphere-background="deep-space" data-atmosphere-artwork="auto" data-atmosphere-intensity="full">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>meh.Apps · Jeremy Quijano</title>
+<meta name="description" content="Small apps and learning sites I design and build, all styled with my Aether design system.">
+<meta property="og:title" content="meh.Apps · Jeremy Quijano">
+<meta property="og:description" content="Small apps and learning sites I design and build, all styled with my Aether design system.">
+<link rel="icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/aether.css">
+<link rel="stylesheet" href="/assets/atmospheres/aether-atmospheres.css?v=2.4.2-0.4.2-bcb5163">
+<link rel="stylesheet" href="/assets/site.css?v=2.4.2-0.4.2-bcb5163">
+<!-- Appearance: catalog (generated), your settings, then apply before the page draws -->
+<script src="/assets/atmospheres/catalog.js?v=2.4.2-0.4.2-bcb5163"></script>
+<script src="/assets/site-config.js?v=2.4.2-0.4.2-bcb5163"></script>
+<script src="/assets/appearance-head.js?v=2.4.2-0.4.2-bcb5163"></script>
+</head>
+<body>
+
+<!-- ===== Shared header: keep the same on every page ===== -->
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="mehtastable home">
+      <img class="logo-dark" src="/assets/brand/mehtastable-wordmark-dark.svg" alt="" width="157" height="32">
+      <img class="logo-light" src="/assets/brand/mehtastable-wordmark-light.svg" alt="" width="157" height="32">
+    </a>
+    <nav aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/research/">Research</a>
+      <a href="/projects/">Projects</a>
+      <a href="/apps/" aria-current="page">meh.Apps</a>
+      <a href="/resume/">Résumé</a>
+      <a href="/#about" class="hide-sm">About</a>
+      <a href="/#contact" class="hide-sm">Contact</a>
+      <div class="appearance">
+        <button class="theme" id="appearanceBtn" type="button" aria-expanded="false" aria-controls="appearancePanel">◐ Appearance</button>
+        <div class="appearance-panel" id="appearancePanel" hidden>
+          <label>Theme<select id="themeSelect"></select></label>
+          <label>Background<select id="bgSelect"></select></label>
+          <label>Intensity<select id="intensitySelect"></select></label>
+          <button type="button" class="reset" id="appearanceReset">Reset to default</button>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap page-head">
+    <p class="crumbs"><a href="/">Home</a> / meh.Apps</p>
+    <h1 class="lockup-title"><img class="lockup-dark" src="/assets/apps/meh-apps-lockup-dark.svg" alt="meh.Apps" width="279" height="72"><img class="lockup-light" src="/assets/apps/meh-apps-lockup-light.svg" alt="meh.Apps" width="279" height="72"></h1>
+    <p class="lede">Small apps and learning sites I design and build. They share one look, my Aether design system, and each does one job.</p>
+  </div>
+  <section>
+    <div class="wrap">
+      <!-- Group: copy a card inside to add an app -->
+      <section class="institution app-group">
+        <div class="institution-head"><h2>Open in your browser</h2><span>Live sites · free, no sign-up</span></div>
+        <div class="grid">
+<!-- Card: copy this block to add an entry. -->
+<a class="card" id="meh-tutorials" href="https://mehtastable.github.io/mehTutorials/" style="--accent:var(--aether-info)">
+<div class="card-top"><img class="app-icon" src="/assets/apps/meh-tutorials-tile.svg" alt="" width="40" height="40">
+<div><h3>meh.Tutorials</h3><div class="kind">Learning site · 2026</div><span class="pill live">Live</span></div></div>
+<p>Beginner programming courses in Python, C, Java and Bash, plus one that shows every lesson side by side with C++ too. Each lesson has an exercise you can run on the page and a solution.</p>
+<ul class="tags"><li>Python</li><li>C / C++</li><li>Java</li><li>Bash</li></ul>
+<span class="go">Open site ↗</span>
+</a>
+<!-- Card: copy this block to add an entry. -->
+<a class="card" id="meh-datascience" href="https://mehtastable.github.io/mehDataScience/" style="--accent:var(--aether-info)">
+<div class="card-top"><img class="app-icon" src="/assets/apps/meh-datascience-tile.svg" alt="" width="40" height="40">
+<div><h3>meh.DataScience</h3><div class="kind">Course and field guide · 2026</div><span class="pill live">Live</span></div></div>
+<p>A beginner course in eight short lessons, plus a field guide to 93 methods, from cleaning data to statistics, machine learning and explainable AI. Most of the Python examples run in the browser, and a method chooser suggests where to start.</p>
+<ul class="tags"><li>Python</li><li>Machine learning</li><li>Data viz</li></ul>
+<span class="go">Open site ↗</span>
+</a>
+<!-- Card: copy this block to add an entry. -->
+<a class="card" id="meh-embedded" href="https://mehtastable.github.io/mehEmbedded/" style="--accent:var(--aether-info)">
+<div class="card-top"><img class="app-icon" src="/assets/apps/meh-embedded-tile.svg" alt="" width="40" height="40">
+<div><h3>meh.Embedded</h3><div class="kind">Courses and field guide · 2026</div><span class="pill live">Live</span></div></div>
+<p>Beginner courses for Arduino and ESP32 and for FPGA design, plus a searchable field guide to pins, sensors, CAN, wiring and Verilog. The example code is compiled for each board, and much of it is run in a simulator.</p>
+<ul class="tags"><li>Arduino</li><li>ESP32</li><li>Verilog</li></ul>
+<span class="go">Open site ↗</span>
+</a>
+<!-- Card: copy this block to add an entry. -->
+<a class="card" id="meh-reference" href="https://mehtastable.github.io/mehReference/" style="--accent:var(--aether-info)">
+<div class="card-top"><img class="app-icon" src="/assets/apps/meh-reference-tile.svg" alt="" width="40" height="40">
+<div><h3>meh.Reference</h3><div class="kind">Quick reference · 2026</div><span class="pill live">Live</span></div></div>
+<p>Searchable cheat sheets for programming languages, command lines, editors and tools. One search covers 14 guides, including Python, C++, SQL, Git, PowerShell and Vim, and any line of code copies with a click.</p>
+<ul class="tags"><li>JavaScript</li><li>Developer tools</li><li>Cheat sheets</li></ul>
+<span class="go">Open site ↗</span>
+</a>
+        </div>
+      </section>
+
+      <!-- Group: copy a card inside to add an app -->
+      <section class="institution app-group">
+        <div class="institution-head"><h2>Runs locally</h2><span>Private by design</span></div>
+        <div class="grid">
+<!-- Card: copy this block to add an entry. -->
+<div class="card" id="meh-finance" style="--accent:var(--aether-success)">
+<div class="card-top"><img class="app-icon" src="/assets/apps/meh-finance-tile.svg" alt="" width="40" height="40">
+<div><h3>meh.Finance</h3><div class="kind">App · 2026</div><span class="pill local">Runs locally</span></div></div>
+<p>A personal finance app that keeps everything on your own computer. It imports bank files and tracks budgets, bills, investments and debt, then projects the long term with a 2,000-path Monte Carlo simulation.</p>
+<ul class="tags"><li>React</li><li>Python</li><li>FastAPI</li><li>SQLite</li></ul>
+</div>
+<!-- Card: copy this block to add an entry. -->
+<div class="card" id="meh-board" style="--accent:var(--aether-warning)">
+<div class="card-top"><img class="app-icon" src="/assets/apps/meh-board-tile.svg" alt="" width="40" height="40">
+<div><h3>meh.Board</h3><div class="kind">App · 2026</div><span class="pill local">Runs locally</span></div></div>
+<p>A drag-and-drop board for planning personal projects. Everything starts private, and the projects I choose to share can be published to the roadmap on this site.</p>
+<ul class="tags"><li>Python</li><li>JavaScript</li><li>SQLite</li></ul>
+</div>
+<!-- Card: copy this block to add an entry. -->
+<div class="card" id="meh-desk" style="--accent:var(--aether-warning)">
+<div class="card-top"><img class="app-icon" src="/assets/apps/meh-desk-tile.svg" alt="" width="40" height="40">
+<div><h3>meh.Desk</h3><div class="kind">App · 2026</div><span class="pill local">Runs locally</span></div></div>
+<p>Tasks and notes that sync between iPhone, iPad and Mac through a small server I run myself. It installs like an app, and every device keeps its own full copy, with no third-party cloud.</p>
+<ul class="tags"><li>JavaScript</li><li>Python</li><li>SQLite</li><li>PWA</li></ul>
+</div>
+        </div>
+      </section>
+
+      <p class="notice">These three hold private data (money, plans, tasks and notes), so they run on my own computer and home server instead of a public website. They're described here, not hosted.</p>
+      <!-- Group: copy a card inside to add an app -->
+      <section class="institution app-group">
+        <div class="institution-head"><h2>In development</h2><span>Coming later</span></div>
+        <div class="grid">
+<!-- Card: copy this block to add an entry. -->
+<div class="card" id="meh-benchmark" style="--accent:var(--aether-analytics)">
+<div class="card-top"><img class="app-icon" src="/assets/apps/meh-benchmark-tile.svg" alt="" width="40" height="40">
+<div><h3>meh.Benchmark</h3><div class="kind">Tool · 2026</div><span class="pill dev">In development</span></div></div>
+<p>Compares Apple silicon Macs with Windows and Linux PCs for real work: general computing, creative apps, coding, engineering, gaming and local AI. Every section says whether its numbers are measured or estimated.</p>
+<ul class="tags"><li>JavaScript</li><li>Hardware</li><li>Data viz</li></ul>
+</div>
+        </div>
+      </section>
+
+    </div>
+  </section>
+</main>
+
+<!-- ===== Shared footer ===== -->
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Jeremy Quijano</span>
+    <span>Hosted on GitHub Pages</span>
+  </div>
+</footer>
+<script src="/assets/site.js?v=2.4.2-0.4.2-bcb5163"></script>
+</body>
+</html>

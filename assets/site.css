@@ -233,3 +233,33 @@
   .institution-head span{color:var(--aether-muted);font-size:14px}
   .institution:has(.card:not([hidden])) {display:block}
   .institution:not(:has(.card:not([hidden]))) {display:none}
+
+  /* ---------- meh.Apps ---------- */
+  .pill{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:var(--aether-radius-pill);font-size:11px;letter-spacing:.04em;vertical-align:middle;border:1px solid var(--aether-border);color:var(--aether-muted)}
+  .card-top .pill{margin:4px 0 0}
+  .pill.live{color:var(--aether-success);border-color:color-mix(in srgb,var(--aether-success) 50%,transparent)}
+  .pill.local{color:var(--aether-info);border-color:color-mix(in srgb,var(--aether-info) 50%,transparent)}
+  .pill.dev{color:var(--aether-warning);border-color:color-mix(in srgb,var(--aether-warning) 50%,transparent)}
+  .app-group + .notice{margin-top:-24px;margin-bottom:40px}
+  .card[id]{scroll-margin-top:90px}
+  .card:target{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 45%,transparent)}
+  .app-strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
+  @media (max-width:980px){.app-strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  @media (max-width:520px){.app-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .app-tile{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 10px 14px;background:var(--aether-surface);border:1px solid var(--aether-border);border-radius:var(--aether-radius-card);color:var(--aether-text);text-decoration:none;text-align:center;transition:border-color var(--aether-duration-standard),transform var(--aether-duration-standard)}
+  .app-tile:hover{border-color:var(--aether-primary);transform:translateY(-2px)}
+  .app-tile img{width:56px;height:56px;border-radius:14px}
+  .app-tile b{font-size:14px;font-weight:600;line-height:1.25}
+  .app-tile b span{display:block;font-size:11px;font-weight:400;color:var(--aether-muted)}
+  .app-tile small{font-size:11px;color:var(--aether-muted)}
+  .more{margin:20px 0 0}
+
+  /* meh.Apps wave-m lockup (built with the kit's build_app_lockups.py, cyan accent).
+     The light version shows on the light themes. */
+  .lockup-title{line-height:0;margin-bottom:16px}
+  .lockup-title img{height:auto;max-width:100%}
+  h1.lockup-title img{width:clamp(200px,34vw,280px)}
+  h2.lockup-title img{width:186px}
+  .lockup-light{display:none}
+  [data-atmosphere-theme="daylight"] .lockup-dark,[data-atmosphere-theme="solar"] .lockup-dark{display:none}
+  [data-atmosphere-theme="daylight"] .lockup-light,[data-atmosphere-theme="solar"] .lockup-light{display:inline}
