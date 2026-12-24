@@ -8,7 +8,8 @@ const BACKGROUNDS = (CAT.backgrounds || [{ id: "recommended", label: "Match them
 BACKGROUNDS.splice(1, 0, { id: "random", label: "Random each visit" });
 const INTENSITIES = CAT.intensities || [{ id: "balanced", label: "Balanced" }];
 const DEFAULTS = Object.assign({ theme: "midnight", background: "recommended", intensity: "balanced" },
-  CAT.defaults || {}, SITE.defaultBackground ? { background: SITE.defaultBackground } : {});
+  CAT.defaults || {}, SITE.defaultBackground ? { background: SITE.defaultBackground } : {},
+  SITE.defaultIntensity ? { intensity: SITE.defaultIntensity } : {});
 
 (function () {
   const root = document.documentElement;

@@ -10,4 +10,7 @@ window.SITE_CONFIG = {
   //   "artwork" all illustrated backgrounds, "all" artwork + patterns,
   //   or your own list, e.g. ["phase-space", "cosmic-web", "dark-halo"]
   randomPool: "artwork",
+
+  // Intensity for visitors who haven't picked one: "subtle" (25%), "balanced" (50%), "immersive" (75%) or "full" (100%).
+  defaultIntensity: "full",
 };
