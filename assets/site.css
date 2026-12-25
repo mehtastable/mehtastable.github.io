@@ -237,9 +237,9 @@
   /* ---------- App tiles (home strip) ---------- */
   .card[id]{scroll-margin-top:90px}
   .card:target{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 45%,transparent)}
-  .app-strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
-  @media (max-width:980px){.app-strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
-  @media (max-width:520px){.app-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .app-strip{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px}
+  @media (max-width:980px){.app-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (max-width:520px){.app-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
   .app-tile{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 10px 14px;background:var(--aether-surface);border:1px solid var(--aether-border);border-radius:var(--aether-radius-card);color:var(--aether-text);text-decoration:none;text-align:center;transition:border-color var(--aether-duration-standard),transform var(--aether-duration-standard)}
   .app-tile:hover{border-color:var(--aether-primary);transform:translateY(-2px)}
   .app-tile img{width:56px;height:56px;border-radius:14px}
